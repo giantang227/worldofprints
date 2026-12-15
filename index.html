@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#8b5a2b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="World of Prints">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="World of Prints - Custom 3D Printing Storefront, Orders & Worker Management App">
+    <title>World of Prints</title>
+    <link id="pwa-manifest" rel="manifest" href="">
+    <link id="apple-touch-icon" rel="apple-touch-icon" href="">
+    <style>
+        :root {
+            --primary: #8b5a2b;
+            --primary-hover: #6e441f;
+            --bg: #fcf8f5;
+            --card-bg: #ffffff;
+            --text: #2c221e;
+            --border: #e6dad1;
+            --subtle-bg: rgba(139, 90, 43, 0.08);
+        }
+
+        /* Default Dark Mode Override */
+        [data-mode="dark"] {
+            --bg: #1c1815;
+            --card-bg: #28231f;
+            --text: #f0e6df;
+            --border: #443830;
+            --primary: #c98e5e;
+            --primary-hover: #e0a370;
+            --subtle-bg: rgba(201, 142, 94, 0.12);
+        }
+
+        /* Christmas Theme - Light */
+        [data-theme="christmas"] {
+            --bg: #f3f8f3;
+            --card-bg: #ffffff;
+            --text: #1b4332;
+            --border: #c2e0c6;
+            --primary: #c0392b;
+            --primary-hover: #962d22;
+            --subtle-bg: rgba(192, 57, 43, 0.08);
+        }
+
+        /* Christmas Theme - Dark */
+        [data-theme="christmas"][data-mode="dark"] {
+            --bg: #0f281e;
+            --card-bg: #16382a;
+            --text: #e2f0e5;
+            --border: #23543f;
+            --primary: #e74c3c;
+            --primary-hover: #ff6b5b;
+            --subtle-bg: rgba(231, 76, 60, 0.14);
+        }
+
+        /* Halloween Theme - Light */
+        [data-theme="halloween"] {
+            --bg: #fdf8f3;
+            --card-bg: #ffffff;
+            --text: #2d1e2f;
+            --border: #e8d5e8;
+            --primary: #e67e22;
+            --primary-hover: #d35400;
+            --subtle-bg: rgba(230, 126, 34, 0.08);
+        }
+
+        /* Halloween Theme - Dark */
+        [data-theme="halloween"][data-mode="dark"] {
+            --bg: #191424;
+            --card-bg: #29203a;
+            --text: #f3e8ff;
+            --border: #453463;
+            --primary: #e67e22;
+            --primary-hover: #d35400;
+            --subtle-bg: rgba(230, 126, 34, 0.14);
+        }
+
+        /* Easter Theme - Light */
+        [data-theme="easter"] {
+            --bg: #fdf6fa;
+            --card-bg: #ffffff;
+            --text: #4a3e4d;
+            --border: #f4d0e3;
+            --primary: #9b51e0;
+            --primary-hover: #7b2cbf;
+            --subtle-bg: rgba(155, 81, 224, 0.08);
+        }
+
+        /* Easter Theme - Dark */
+        [data-theme="easter"][data-mode="dark"] {
+            --bg: #231929;
+            --card-bg: #32233b;
+            --text: #f7e8f8;
+            --border: #4e355c;
+            --primary: #b366ff;
+            --primary-hover: #c785ff;
+            --subtle-bg: rgba(179, 102, 255, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0 0 4.5rem 0;
+            transition: background-color 0.2s, color 0.2s;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Bottom Seasonal Decoration Bar */
+        .seasonal-deco-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--card-bg);
+            border-top: 2px solid var(--border);
+            padding: 0.4rem 1rem;
+            display: none;
+            justify-content: space-around;
+            align-items: center;
+            font-size: 1.8rem;
+            z-index: 900;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 0.65rem 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 500;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            min-width: 0;
+            flex: 1;
+        }
+
+        h1.brand-title { 
+            margin: 0; 
+            font-size: clamp(0.88rem, 3.8vw, 1.1rem); 
+            color: var(--text); 
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        h1.brand-title span.of-text {
+            color: var(--primary);
+        }
+
+        .mode-indicator-pill {
+            font-size: 0.62rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 0.15rem 0.45rem;
+            border-radius: 999px;
+            background: var(--subtle-bg);
+            color: var(--primary);
+            border: 1px solid var(--border);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            background: var(--subtle-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.35rem 0.55rem;
+            font-size: 1.05rem;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .basket-count-badge {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .hamburger-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1.3rem;
+            padding: 0.28rem 0.65rem;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        .nav-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+            flex-direction: column;
+            width: 245px;
+            z-index: 600;
+            overflow: hidden;
+        }
+
+        .nav-menu.active { display: flex; }
+
+        .nav-item {
+            background: transparent;
+            border: none;
+            padding: 0.8rem 1rem;
+            text-align: left;
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: var(--text);
+            cursor: pointer;
+            text-decoration: none;
+            border-bottom: 1px solid var(--border);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-item:last-child { border-bottom: none; }
+        .nav-item:hover { background: var(--subtle-bg); }
+        .nav-item.active { color: var(--primary); background: var(--subtle-bg); }
+
+        .order-nav-badge {
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.75rem;
+            padding: 0.1rem 0.45rem;
+            border-radius: 999px;
+            font-weight: 800;
+        }
+
+        .theme-select-container {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+            background: transparent;
+        }
+
+        .theme-select-container label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+            opacity: 0.85;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+
+        .search-bar-container { margin-bottom: 1.5rem; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: var(--subtle-bg);
+        }
+
+        .card-content {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: bold;
+            margin: 0 0 0.4rem 0;
+        }
+
+        .card-price {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 0.75rem;
+            flex-grow: 1;
+        }
+
+        .worker-discount-badge {
+            background: #276749;
+            color: #ffffff;
+            padding: 0.35rem 0.65rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+
+        .sale-discount-badge {
+            background: #c0392b;
+            color: #ffffff;
+            padding: 0.4rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            background: var(--subtle-bg);
+            color: var(--primary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            margin-right: 0.25rem;
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+
+        input, textarea, select, button {
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.6rem 0.75rem;
+            margin-bottom: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text);
+        }
+
+        button.btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.65rem 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.15s ease;
+        }
+
+        button.btn:hover { background: var(--primary-hover); }
+        button.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        button.btn-secondary { background: #5c4d42; margin-bottom: 0.5rem; }
+        button.btn-secondary:hover { background: #483b32; }
+        button.btn-danger { background: #b94a3c; }
+        button.btn-danger:hover { background: #9c3b2f; }
+
+        .worker-panel {
+            background: var(--card-bg);
+            padding: 1.25rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .worker-panel h3 {
+            margin-top: 0;
+            margin-bottom: 0.85rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.75rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--subtle-bg);
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        /* Detailed Orders View Styling */
+        .orders-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.85rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .stat-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            opacity: 0.75;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+            align-items: center;
+        }
+
+        .filter-pill-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .filter-pill-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .detailed-order-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .order-detail-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .order-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.75rem;
+        }
+
+        .order-id-tag {
+            font-family: monospace;
+            font-size: 0.8rem;
+            background: var(--subtle-bg);
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .status-pending { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+        .status-printing { background: #dbeafe; color: #1e40af; border: 1px solid #3b82f6; }
+        .status-ready { background: #d1fae5; color: #065f46; border: 1px solid #10b981; }
+
+        .order-card-body {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .order-thumb {
+            width: 90px;
+            height: 90px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            background: var(--subtle-bg);
+            flex-shrink: 0;
+        }
+
+        .order-specs-grid {
+            flex: 1;
+            min-width: 220px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.65rem;
+        }
+
+        .spec-item {
+            font-size: 0.88rem;
+        }
+
+        .spec-label {
+            display: block;
+            font-size: 0.75rem;
+            opacity: 0.75;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .order-notes-box {
+            background: var(--subtle-bg);
+            border-left: 3px solid var(--primary);
+            padding: 0.6rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.88rem;
+        }
+
+        .order-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            border-top: 1px solid var(--border);
+            padding-top: 0.75rem;
+        }
+
+        /* Modals & Toast */
+        #modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 1.75rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 100%;
+            border: 1px solid var(--border);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 0.85rem; right: 1rem;
+            background: transparent;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--text);
+            line-height: 1;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .auth-tab-btn {
+            flex: 1;
+            padding: 0.55rem;
+            background: var(--subtle-bg);
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 8px;
+            color: var(--text);
+        }
+
+        .auth-tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .gallery-container {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-thumb {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .gallery-thumb.active {
+            border-color: var(--primary);
+        }
+
+        #toast-container {
+            position: fixed;
+            bottom: 4.25rem;
+            right: 1rem;
+            z-index: 1500;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            max-width: 340px;
+            pointer-events: none;
+        }
+
+        .toast-msg {
+            background: var(--card-bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+            font-size: 0.9rem;
+            font-weight: 600;
+            animation: slideIn 0.2s ease;
+        }
+
+        .toast-msg.error { border-left-color: #b94a3c; }
+        .toast-msg.success { border-left-color: #276749; }
+
+        @keyframes slideIn {
+            from { transform: translateY(12px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <h1 class="brand-title">WORLD <span class="of-text">OF</span> PRINTS</h1>
+            <span id="current-mode-pill" class="mode-indicator-pill">Store</span>
+        </div>
+        
+        <div class="header-actions">
+            <button class="icon-btn basket-btn" onclick="openBasketModal()" title="View Basket">
+                🛒<span id="basket-count" class="basket-count-badge">0</span>
+            </button>
+            <button class="hamburger-btn" onclick="toggleMenu()" aria-label="Toggle Menu">☰</button>
+        </div>
+
+        <nav id="nav-menu" class="nav-menu">
+            <div id="user-greeting" style="padding: 0.75rem 1rem; font-size: 0.85rem; opacity: 0.85; border-bottom: 1px solid var(--border);">Not signed in</div>
+            <button id="nav-auth-btn" class="nav-item" onclick="openAuthModal()">Sign In / Sign Up</button>
+            <button id="nav-theme-toggle" class="nav-item" onclick="toggleLightDarkDisplayMode()">🌙 Switch to Dark Mode</button>
+            <button id="nav-install-btn" class="nav-item" style="display: none; color: var(--primary);" onclick="installWebApp()">📲 Install Web App</button>
+            
+            <button class="nav-item" onclick="toggleModesSubmenu()">
+                <span>⚙️ Modes</span> <span id="modes-arrow">▾</span>
+            </button>
+            <div id="modes-submenu" style="display: none; background: var(--subtle-bg);">
+                <button id="nav-customer" class="nav-item active" style="padding-left: 1.75rem; font-size: 0.88rem;" onclick="switchMode('customer')">
+                    <span>🛍️ Customer Mode</span>
+                </button>
+                <button id="nav-worker" class="nav-item" style="padding-left: 1.75rem; font-size: 0.88rem;" onclick="requestWorkerAccess('worker')">
+                    <span>🛠️ Worker Mode</span>
+                </button>
+                <button id="nav-orders" class="nav-item" style="padding-left: 1.75rem; font-size: 0.88rem;" onclick="requestOrdersAccess()">
+                    <span>📦 Orders</span>
+                    <span id="nav-orders-count" class="order-nav-badge" style="display: none;">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- CUSTOMER STORE VIEW -->
+        <div id="customer-view" class="view-section active">
+            <h2>Available 3D Prints</h2>
+            <div id="store-discount-banner" class="sale-discount-badge" style="display: none;"></div>
+            <div id="worker-banner" style="display: none;" class="worker-discount-badge">
+                🎉 Worker Mode Active: 25% discount applied on all items!
+            </div>
+            <p>Click on any print card to view details, available filaments, variants, photo gallery, and order.</p>
+            
+            <div class="search-bar-container">
+                <input type="text" id="search-input" placeholder="Search prints by name, filament material, or description..." oninput="renderCustomerStore()">
+            </div>
+
+            <div id="customer-products" class="grid"></div>
+        </div>
+
+        <!-- UNIFIED WORKER MODE VIEW (Combines Worker Mode + Worker Portal) -->
+        <div id="worker-view" class="view-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+                <h2 style="margin: 0;">Worker Management Portal</h2>
+                <button class="btn" style="width: auto;" onclick="switchMode('orders')">
+                    📦 Open Detailed Orders (<span id="worker-btn-order-count">0</span>) ➔
+                </button>
+            </div>
+            
+            <div class="worker-panel">
+                <h3>Global Store Seasonal Theme Controls</h3>
+                <div style="padding: 0; border: none;">
+                    <label for="worker-theme-select" style="display:block; font-size:0.85rem; font-weight:bold; margin-bottom:0.35rem;">Select Active Store Seasonal Theme (Applies globally across shop):</label>
+                    <select id="worker-theme-select" onchange="setGlobalTheme(this.value)" style="margin-bottom:0;">
+                        <option value="default">🪵 Standard Warm</option>
+                        <option value="christmas">🎄 Christmas</option>
+                        <option value="halloween">🎃 Halloween</option>
+                        <option value="easter">🐣 Easter</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="worker-panel">
+                <h3>Store Timed Discounts</h3>
+                <form id="global-discount-form" onsubmit="applyGlobalDiscount(event)">
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+                        <div style="flex: 1; min-width: 140px;">
+                            <label style="font-size: 0.85rem; font-weight: bold; display:block; margin-bottom:0.25rem;">Discount Percentage (%):</label>
+                            <input type="number" id="discount-percent" placeholder="e.g. 15" min="1" max="100" required style="margin-bottom:0;">
+                        </div>
+                        <div style="flex: 1; min-width: 160px;">
+                            <label style="font-size: 0.85rem; font-weight: bold; display:block; margin-bottom:0.25rem;">Duration:</label>
+                            <select id="discount-duration" onchange="toggleCustomDiscountDate(this.value)" style="margin-bottom:0;">
+                                <option value="1day">1 Day</option>
+                                <option value="1week">1 Week</option>
+                                <option value="1month">1 Month</option>
+                                <option value="1year">1 Year</option>
+                                <option value="custom">Custom Date & Time</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="custom-discount-date-container" style="display: none; margin-bottom: 0.75rem;">
+                        <label style="font-size: 0.85rem; font-weight: bold; display:block; margin-bottom:0.25rem;">Custom End Date & Time:</label>
+                        <input type="datetime-local" id="discount-custom-date" style="margin-bottom:0;">
+                    </div>
+
+                    <div style="margin-bottom: 0.75rem;">
+                        <label style="font-size: 0.85rem; font-weight: bold; margin-bottom: 0.3rem; display: block;">Select Specific Items to Discount:</label>
+                        <div id="discount-products-checklist" style="max-height: 160px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem; background: var(--bg);"></div>
+                    </div>
+
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <button type="submit" class="btn" style="flex: 1; min-width: 160px;">Apply Timed Discount</button>
+                        <button type="button" class="btn btn-danger" onclick="removeGlobalDiscount()" style="width: auto;">Remove Discount</button>
+                    </div>
+                </form>
+                <div id="active-discount-status" style="margin-top: 0.85rem; font-size: 0.9rem; font-weight: bold;"></div>
+            </div>
+
+            <div class="worker-panel">
+                <h3>Worker List & Authorization</h3>
+                <form id="add-worker-form" onsubmit="addWorker(event)" style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                    <input type="text" id="w-name" placeholder="Worker First Name" required style="flex: 1; min-width: 140px; margin-bottom: 0;">
+                    <input type="text" id="w-role" placeholder="Worker Role (e.g. Printer Operator)" required style="flex: 1; min-width: 160px; margin-bottom: 0;">
+                    <button type="submit" class="btn" style="width: auto; white-space: nowrap;">Add Worker</button>
+                </form>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Worker Name</th>
+                                <th>Worker Role</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="workers-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="worker-panel">
+                <h3>Add New 3D Print</h3>
+                <form id="add-product-form" onsubmit="addProduct(event)">
+                    <input type="text" id="p-name" placeholder="Print Name" required>
+                    <textarea id="p-desc" placeholder="Description" rows="2" required></textarea>
+                    
+                    <input type="number" id="p-price" placeholder="Base Price (£)" step="0.01" required>
+                    
+                    <div style="margin-bottom: 0.75rem;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.3rem; opacity: 0.85;">Filaments Available (Comma separated, e.g. PLA Red, PETG Black, TPU Flex):</label>
+                        <input type="text" id="p-filaments" placeholder="e.g. PLA White, PLA Silk Gold, PETG Tough">
+                    </div>
+
+                    <div style="margin-bottom: 0.75rem;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.3rem; opacity: 0.85;">Variants (Optional. e.g. Small, Medium: 8.50, Large: 12.00):</label>
+                        <input type="text" id="p-variants" placeholder="e.g. Red, Blue: 12.50, Large: 15.00">
+                    </div>
+
+                    <div class="file-upload-group" style="margin-bottom: 0.75rem;">
+                        <label for="p-image" style="font-size: 0.85rem; font-weight: bold;">Choose Photos (Select Multiple):</label>
+                        <input type="file" id="p-image" accept="image/*" multiple required style="margin-top:0.25rem;">
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="btn">Add Print to Store</button>
+                </form>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Manage Current Prints</h3>
+            <div id="worker-products" class="grid" style="margin-top: 1rem;"></div>
+        </div>
+
+        <!-- DETAILED ORDERS VIEW (Replaces Worker Portal) -->
+        <div id="orders-view" class="view-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+                <div>
+                    <h2 style="margin: 0;" id="orders-view-heading">Detailed Customer Orders</h2>
+                    <p id="orders-view-subtitle" style="margin: 0.25rem 0 0 0; font-size: 0.9rem; opacity: 0.85;">Full breakdown of customer orders, print specifications, and fulfillment status.</p>
+                </div>
+                <div id="orders-header-actions" style="display: flex; gap: 0.5rem;"></div>
+            </div>
+
+            <!-- Order Summary Stats -->
+            <div id="orders-stats-grid" class="orders-stats-grid"></div>
+
+            <!-- Filter & Search Controls -->
+            <div class="filter-bar">
+                <button class="filter-pill-btn active" data-status="All" onclick="setOrderStatusFilter('All')">All</button>
+                <button class="filter-pill-btn" data-status="Pending" onclick="setOrderStatusFilter('Pending')">⏳ Pending</button>
+                <button class="filter-pill-btn" data-status="Printing" onclick="setOrderStatusFilter('Printing')">🖨️ Printing</button>
+                <button class="filter-pill-btn" data-status="Ready" onclick="setOrderStatusFilter('Ready')">✅ Ready</button>
+            </div>
+
+            <div class="search-bar-container">
+                <input type="text" id="orders-search-input" placeholder="Search orders by customer name, print item, filament, variant, notes, or order ID..." oninput="renderDetailedOrdersView()">
+            </div>
+
+            <!-- Detailed Order Cards Container -->
+            <div id="detailed-orders-list" class="detailed-order-list"></div>
+        </div>
+    </main>
+
+    <div id="seasonal-deco-bar" class="seasonal-deco-bar"></div>
+
+    <div id="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+        /* Progressive Web App (PWA) Initialization: Dynamic Icon, Manifest & Service Worker */
+        let deferredInstallPrompt = null;
+
+        function setupWebApp() {
+            try {
+                // Generate crisp 512x512 app icon on canvas for home screen & manifest
+                const canvas = document.createElement('canvas');
+                canvas.width = 512;
+                canvas.height = 512;
+                const ctx = canvas.getContext('2d');
+
+                // Rounded background
+                ctx.fillStyle = '#2c221e';
+                ctx.fillRect(0, 0, 512, 512);
+
+                // Accent border
+                ctx.strokeStyle = '#c98e5e';
+                ctx.lineWidth = 24;
+                ctx.strokeRect(24, 24, 464, 464);
+
+                // WP Monogram Text
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '900 180px system-ui, -apple-system, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('WP', 256, 235);
+
+                // Subtitle
+                ctx.fillStyle = '#c98e5e';
+                ctx.font = '800 42px system-ui, -apple-system, sans-serif';
+                ctx.fillText('WORLD OF PRINTS', 256, 365);
+
+                const iconDataUrl = canvas.toDataURL('image/png');
+                const appleIcon = document.getElementById('apple-touch-icon');
+                if (appleIcon) appleIcon.href = iconDataUrl;
+
+                // Create Web App Manifest Blob
+                const manifest = {
+                    name: 'World of Prints',
+                    short_name: 'World of Prints',
+                    description: 'Custom 3D Printing Storefront & Order Management App',
+                    start_url: window.location.href,
+                    display: 'standalone',
+                    background_color: '#fcf8f5',
+                    theme_color: '#8b5a2b',
+                    orientation: 'any',
+                    icons: [
+                        {
+                            src: iconDataUrl,
+                            sizes: '512x512',
+                            type: 'image/png',
+                            purpose: 'any maskable'
+                        }
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const manifestLink = document.getElementById('pwa-manifest');
+                if (manifestLink) manifestLink.href = manifestUrl;
+
+                // Register lightweight Service Worker for PWA installability & offline shell caching
+                if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                    const swCode = `
+                        const CACHE_NAME = 'world-of-prints-v1';
+                        self.addEventListener('install', (e) => {
+                            self.skipWaiting();
+                        });
+                        self.addEventListener('activate', (e) => {
+                            e.waitUntil(clients.claim());
+                        });
+                        self.addEventListener('fetch', (e) => {
+                            e.respondWith(
+                                fetch(e.request).catch(() => caches.match(e.request))
+                            );
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                }
+            } catch (err) {
+                console.warn('PWA setup fallback:', err);
+            }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const installBtn = document.getElementById('nav-install-btn');
+            if (installBtn) installBtn.style.display = 'flex';
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            const installBtn = document.getElementById('nav-install-btn');
+            if (installBtn) installBtn.style.display = 'none';
+            showToast('World of Prints installed as an app!', 'success');
+        });
+
+        async function installWebApp() {
+            const menu = document.getElementById('nav-menu');
+            if (menu) menu.classList.remove('active');
+
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    deferredInstallPrompt = null;
+                }
+            } else {
+                // Show manual Add to Home Screen instructions (for iOS Safari or browsers without prompt)
+                const modalOverlay = document.getElementById('modal-overlay');
+                const modalBody = document.getElementById('modal-body');
+                modalBody.innerHTML = `
+                    <h2 style="margin-top:0;">📲 Install Web App</h2>
+                    <p style="font-size:0.95rem; opacity:0.9;">Install <strong>World of Prints</strong> directly to your home screen or desktop for full-screen app access:</p>
+                    <ul style="font-size:0.9rem; line-height:1.6; padding-left:1.25rem; margin-bottom:1.25rem;">
+                        <li><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> icon at the bottom of your screen, then scroll down and tap <strong>"Add to Home Screen"</strong>.</li>
+                        <li><strong>Android (Chrome):</strong> Tap the <strong>⋮ Menu</strong> button in the top right and select <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</li>
+                        <li><strong>Desktop (Chrome / Edge):</strong> Click the <strong>Install icon</strong> in the right side of the address bar.</li>
+                    </ul>
+                    <button class="btn" onclick="closeModal()">Got It</button>
+                `;
+                modalOverlay.style.display = 'flex';
+            }
+        }
+
+        setupWebApp();
+
+        // Show install guide button on iOS devices where beforeinstallprompt doesn't fire
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+        if (isIOS && !isStandalone) {
+            const installBtn = document.getElementById('nav-install-btn');
+            if (installBtn) installBtn.style.display = 'flex';
+        }
+
+        const WORKER_PASSWORD = "9938663839";
+        const SESSION_DURATION_MS = 2 * 60 * 60 * 1000; // 2 Hours
+        const WORKER_DISCOUNT_FACTOR = 0.75; // 25% Off
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBnqujbPGqN7zR4mJjZKg2hg_ehfFZ37Zs",
+            authDomain: "my-3d-print-shop-cab11.firebaseapp.com",
+            projectId: "my-3d-print-shop-cab11",
+            storageBucket: "my-3d-print-shop-cab11.firebasestorage.app",
+            messagingSenderId: "941351204336",
+            appId: "1:941351204336:web:a96ae3e608de26afbc5935",
+            measurementId: "G-N715NEQPSP"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        let products = [];
+        let orders = [];
+        let workers = [];
+        let basket = [];
+        let currentUser = null;
+        let isWorkerAuthenticated = false;
+        let currentOrderFilter = 'All';
+
+        let activeGlobalTheme = 'default';
+        let activeGlobalDiscount = { active: false, percentage: 0, expiry: 0, productIds: [] };
+        let userDisplayMode = localStorage.getItem('3d_shop_display_mode') || 'light';
+
+        /* Custom Non-Blocking Toast Notification */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = `toast-msg ${type}`;
+            toast.innerText = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 3200);
+        }
+
+        /* Custom Confirmation Modal (Replaces window.confirm) */
+        function openConfirmModal(title, message, onConfirm) {
+            const modalOverlay = document.getElementById('modal-overlay');
+            const modalBody = document.getElementById('modal-body');
+
+            modalBody.innerHTML = `
+                <h2 style="margin-top: 0;">${escapeHtml(title)}</h2>
+                <p style="opacity: 0.9; margin-bottom: 1.5rem;">${escapeHtml(message)}</p>
+                <div style="display: flex; gap: 0.65rem;">
+                    <button type="button" class="btn btn-secondary" style="margin-bottom: 0;" onclick="closeModal()">Cancel</button>
+                    <button type="button" id="confirm-modal-yes-btn" class="btn btn-danger">Confirm</button>
+                </div>
+            `;
+
+            modalOverlay.style.display = 'flex';
+            document.getElementById('confirm-modal-yes-btn').onclick = () => {
+                closeModal();
+                onConfirm();
+            };
+        }
+
+        /* Custom Worker Password Modal (Replaces window.prompt) */
+        function openWorkerPasswordModal(targetMode = 'worker') {
+            const modalOverlay = document.getElementById('modal-overlay');
+            const modalBody = document.getElementById('modal-body');
+
+            modalBody.innerHTML = `
+                <h2 style="margin-top: 0;">🔒 Worker Verification</h2>
+                <p style="font-size: 0.9rem; opacity: 0.85; margin-bottom: 1rem;">Enter the worker access password to unlock ${targetMode === 'orders' ? 'Detailed Orders' : 'Worker Mode'}.</p>
+                <form onsubmit="submitWorkerPassword(event, '${targetMode}')">
+                    <input type="password" id="worker-pw-field" placeholder="Enter worker password..." required autofocus>
+                    <button type="submit" class="btn">Unlock</button>
+                </form>
+            `;
+
+            modalOverlay.style.display = 'flex';
+            setTimeout(() => {
+                const input = document.getElementById('worker-pw-field');
+                if (input) input.focus();
+            }, 50);
+        }
+
+        function submitWorkerPassword(e, targetMode) {
+            e.preventDefault();
+            const pwInput = document.getElementById('worker-pw-field');
+            const entered = pwInput ? pwInput.value : '';
+
+            if (entered === WORKER_PASSWORD) {
+                isWorkerAuthenticated = true;
+                const name = currentUser ? currentUser.firstName : "Worker";
+                currentUser = { firstName: name, isWorker: true };
+                saveSession(name, true);
+                updateUserInterface();
+                closeModal();
+                switchMode(targetMode);
+                renderCustomerStore();
+                showToast("Worker access granted!", "success");
+            } else {
+                showToast("Incorrect worker password!", "error");
+                if (pwInput) {
+                    pwInput.value = '';
+                    pwInput.focus();
+                }
+            }
+        }
+
+        function getEffectivePrice(price, productId) {
+            let numericPrice = Number(price);
+            if (activeGlobalDiscount.active && activeGlobalDiscount.expiry > Date.now()) {
+                const pIds = activeGlobalDiscount.productIds;
+                if (!pIds || pIds.length === 0 || (productId && pIds.includes(productId))) {
+                    numericPrice = numericPrice * (1 - (activeGlobalDiscount.percentage / 100));
+                }
+            }
+            if (currentUser && currentUser.isWorker) {
+                numericPrice = numericPrice * WORKER_DISCOUNT_FACTOR;
+            }
+            return numericPrice;
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;')
+                .replace(/`/g, '&#96;');
+        }
+
+        function toggleModesSubmenu() {
+            const submenu = document.getElementById('modes-submenu');
+            const arrow = document.getElementById('modes-arrow');
+            if (submenu.style.display === 'none') {
+                submenu.style.display = 'block';
+                arrow.innerText = '▴';
+            } else {
+                submenu.style.display = 'none';
+                arrow.innerText = '▾';
+            }
+        }
+
+        function initTheme() {
+            db.collection("settings").doc("theme").onSnapshot((doc) => {
+                if (doc.exists && doc.data().activeTheme) {
+                    activeGlobalTheme = doc.data().activeTheme;
+                } else {
+                    activeGlobalTheme = "default";
+                }
+                applyStyles();
+            });
+        }
+
+        function initDiscount() {
+            db.collection("settings").doc("discount").onSnapshot((doc) => {
+                if (doc.exists && doc.data().active) {
+                    activeGlobalDiscount = doc.data();
+                } else {
+                    activeGlobalDiscount = { active: false, percentage: 0, expiry: 0, productIds: [] };
+                }
+                renderCustomerStore();
+                updateDiscountUI();
+                renderDiscountProductChecklist();
+            });
+        }
+
+        function renderDiscountProductChecklist() {
+            const container = document.getElementById('discount-products-checklist');
+            if (!container) return;
+
+            if (products.length === 0) {
+                container.innerHTML = '<span style="font-size:0.85rem; opacity:0.7;">No prints available to select.</span>';
+                return;
+            }
+
+            const savedSelected = activeGlobalDiscount.productIds || [];
+
+            let html = `
+                <div style="margin-bottom: 0.4rem; display: flex; gap: 0.5rem; align-items: center;">
+                    <button type="button" class="btn btn-secondary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; width: auto; margin-bottom: 0;" onclick="toggleSelectAllDiscountProducts(true)">Select All</button>
+                    <button type="button" class="btn btn-secondary" style="padding: 0.2rem 0.5rem; font-size: 0.75rem; width: auto; margin-bottom: 0;" onclick="toggleSelectAllDiscountProducts(false)">Deselect All</button>
+                </div>
+            `;
+
+            products.forEach(p => {
+                const isChecked = savedSelected.includes(p.id) ? 'checked' : '';
+                html += `
+                    <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; margin-bottom: 0.3rem; cursor: pointer;">
+                        <input type="checkbox" class="discount-prod-cb" value="${p.id}" ${isChecked} style="width: auto; margin-bottom: 0;">
+                        <span>${escapeHtml(p.name)} (£${Number(p.price).toFixed(2)})</span>
+                    </label>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function toggleSelectAllDiscountProducts(selectAll) {
+            document.querySelectorAll('.discount-prod-cb').forEach(cb => {
+                cb.checked = selectAll;
+            });
+        }
+
+        function toggleCustomDiscountDate(val) {
+            const container = document.getElementById('custom-discount-date-container');
+            if (container) {
+                container.style.display = (val === 'custom') ? 'block' : 'none';
+            }
+        }
+
+        async function applyGlobalDiscount(e) {
+            e.preventDefault();
+            if (!isWorkerAuthenticated) return;
+
+            const percentage = parseFloat(document.getElementById('discount-percent').value);
+            const duration = document.getElementById('discount-duration').value;
+            const selectedProductIds = Array.from(document.querySelectorAll('.discount-prod-cb:checked')).map(cb => cb.value);
+
+            if (selectedProductIds.length === 0) {
+                showToast('Please select at least one item to discount.', 'error');
+                return;
+            }
+
+            let expiry = Date.now();
+
+            if (duration === '1day') {
+                expiry += 24 * 60 * 60 * 1000;
+            } else if (duration === '1week') {
+                expiry += 7 * 24 * 60 * 60 * 1000;
+            } else if (duration === '1month') {
+                expiry += 30 * 24 * 60 * 60 * 1000;
+            } else if (duration === '1year') {
+                expiry += 365 * 24 * 60 * 60 * 1000;
+            } else if (duration === 'custom') {
+                const customVal = document.getElementById('discount-custom-date').value;
+                if (!customVal) {
+                    showToast('Please select a valid custom date and time.', 'error');
+                    return;
+                }
+                expiry = new Date(customVal).getTime();
+                if (expiry <= Date.now()) {
+                    showToast('Custom end date must be in the future.', 'error');
+                    return;
+                }
+            }
+
+            await db.collection("settings").doc("discount").set({
+                active: true,
+                percentage: percentage,
+                expiry: expiry,
+                durationType: duration,
+                productIds: selectedProductIds
+            });
+
+            showToast(`Applied ${percentage}% discount on ${selectedProductIds.length} item(s)!`, 'success');
+        }
+
+        async function removeGlobalDiscount() {
+            if (!isWorkerAuthenticated) return;
+            await db.collection("settings").doc("discount").set({
+                active: false,
+                percentage: 0,
+                expiry: 0,
+                productIds: []
+            });
+            showToast('Store discount removed.', 'info');
+        }
+
+        function updateDiscountUI() {
+            const statusDiv = document.getElementById('active-discount-status');
+            const custBanner = document.getElementById('store-discount-banner');
+
+            if (activeGlobalDiscount.active && activeGlobalDiscount.expiry > Date.now()) {
+                const expDate = new Date(activeGlobalDiscount.expiry).toLocaleString();
+                const itemCount = activeGlobalDiscount.productIds ? activeGlobalDiscount.productIds.length : 0;
+                if (statusDiv) {
+                    statusDiv.innerHTML = `<span style="color: #276749;">✅ Active Discount: <strong>${activeGlobalDiscount.percentage}% OFF</strong> on ${itemCount} item(s) (Expires: ${expDate})</span>`;
+                }
+                if (custBanner) {
+                    custBanner.style.display = 'block';
+                    custBanner.innerText = `🔥 Limited Time Sale: Up to ${activeGlobalDiscount.percentage}% OFF Selected Items! Ends ${expDate}`;
+                }
+            } else {
+                if (statusDiv) {
+                    statusDiv.innerHTML = `<span style="opacity: 0.7;">No active store discount.</span>`;
+                }
+                if (custBanner) {
+                    custBanner.style.display = 'none';
+                }
+            }
+        }
+
+        function applyStyles() {
+            document.documentElement.setAttribute('data-theme', activeGlobalTheme);
+            document.documentElement.setAttribute('data-mode', userDisplayMode);
+
+            const select = document.getElementById('worker-theme-select');
+            if (select) {
+                select.value = activeGlobalTheme;
+            }
+
+            const toggleBtn = document.getElementById('nav-theme-toggle');
+            if (toggleBtn) {
+                toggleBtn.innerText = userDisplayMode === 'dark' ? '☀️ Switch to Light Mode' : '🌙 Switch to Dark Mode';
+            }
+
+            const decoBar = document.getElementById('seasonal-deco-bar');
+            if (decoBar) {
+                if (activeGlobalTheme === 'christmas') {
+                    decoBar.innerHTML = '<span>🎄</span><span>🎁</span><span>⛄</span><span>🎅</span><span>🎄</span>';
+                    decoBar.style.display = 'flex';
+                } else if (activeGlobalTheme === 'halloween') {
+                    decoBar.innerHTML = '<span>🎃</span><span>🦇</span><span>👻</span><span>🕷️</span><span>🎃</span>';
+                    decoBar.style.display = 'flex';
+                } else if (activeGlobalTheme === 'easter') {
+                    decoBar.innerHTML = '<span>🐣</span><span>🐰</span><span>🥚</span><span>🌸</span><span>🐣</span>';
+                    decoBar.style.display = 'flex';
+                } else {
+                    decoBar.style.display = 'none';
+                    decoBar.innerHTML = '';
+                }
+            }
+        }
+
+        function toggleLightDarkDisplayMode() {
+            userDisplayMode = userDisplayMode === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('3d_shop_display_mode', userDisplayMode);
+            applyStyles();
+        }
+
+        async function setGlobalTheme(theme) {
+            if (!isWorkerAuthenticated) return;
+            await db.collection("settings").doc("theme").set({ activeTheme: theme });
+            showToast(`Store theme updated to ${theme.toUpperCase()}`, 'success');
+        }
+
+        initTheme();
+        initDiscount();
+
+        db.collection("products").onSnapshot((snapshot) => {
+            products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            renderCustomerStore();
+            renderDiscountProductChecklist();
+            if (isWorkerAuthenticated) renderWorkerDashboard();
+            if (document.getElementById('orders-view').classList.contains('active')) {
+                renderDetailedOrdersView();
+            }
+        });
+
+        db.collection("orders").onSnapshot((snapshot) => {
+            orders = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            updateOrderBadges();
+            if (isWorkerAuthenticated) renderWorkerDashboard();
+            if (document.getElementById('orders-view').classList.contains('active')) {
+                renderDetailedOrdersView();
+            }
+        });
+
+        db.collection("workers").onSnapshot((snapshot) => {
+            workers = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            checkSavedSession();
+            if (isWorkerAuthenticated) renderWorkerDashboard();
+        });
+
+        function updateOrderBadges() {
+            const navBadge = document.getElementById('nav-orders-count');
+            const workerBtnBadge = document.getElementById('worker-btn-order-count');
+
+            if (workerBtnBadge) {
+                workerBtnBadge.innerText = orders.length;
+            }
+
+            if (navBadge) {
+                if (isWorkerAuthenticated && orders.length > 0) {
+                    navBadge.innerText = orders.length;
+                    navBadge.style.display = 'inline-block';
+                } else {
+                    navBadge.style.display = 'none';
+                }
+            }
+        }
+
+        async function addWorker(e) {
+            e.preventDefault();
+            if (!isWorkerAuthenticated) return;
+            const nameInput = document.getElementById('w-name');
+            const roleInput = document.getElementById('w-role');
+            const workerName = nameInput.value.trim();
+            const workerRole = roleInput.value.trim();
+
+            if (!workerName) return;
+
+            const existing = workers.find(w => w.name.toLowerCase() === workerName.toLowerCase());
+            if (existing) {
+                showToast('Worker already exists in the list!', 'error');
+                return;
+            }
+
+            await db.collection("workers").add({
+                name: workerName,
+                role: workerRole || 'Worker',
+                createdAt: Date.now()
+            });
+
+            nameInput.value = '';
+            roleInput.value = '';
+            showToast(`Added worker ${workerName} (${workerRole || 'Worker'})`, 'success');
+        }
+
+        async function updateWorkerRole(workerId, newRole) {
+            if (!isWorkerAuthenticated) return;
+            await db.collection("workers").doc(workerId).update({ role: newRole });
+            showToast('Worker role updated.', 'success');
+        }
+
+        function deleteWorker(workerId) {
+            if (!isWorkerAuthenticated) return;
+            openConfirmModal('Remove Worker', 'Remove worker authorization for this user?', async () => {
+                await db.collection("workers").doc(workerId).delete();
+                showToast('Worker removed.', 'info');
+            });
+        }
+
+        function saveSession(firstName, isWorker) {
+            const sessionData = {
+                firstName: firstName,
+                isWorker: isWorker,
+                expiry: Date.now() + SESSION_DURATION_MS
+            };
+            localStorage.setItem('3d_shop_user_session', JSON.stringify(sessionData));
+        }
+
+        function checkSavedSession() {
+            const raw = localStorage.getItem('3d_shop_user_session');
+            if (!raw) return;
+
+            try {
+                const session = JSON.parse(raw);
+                if (Date.now() < session.expiry) {
+                    currentUser = { firstName: session.firstName, isWorker: session.isWorker };
+                    if (session.isWorker) {
+                        isWorkerAuthenticated = true;
+                    }
+                    updateUserInterface();
+                } else {
+                    localStorage.removeItem('3d_shop_user_session');
+                }
+            } catch (e) {
+                localStorage.removeItem('3d_shop_user_session');
+            }
+        }
+
+        function parseFilamentsString(rawString) {
+            if (!rawString) return [];
+            return rawString.split(',').map(f => f.trim()).filter(f => f.length > 0);
+        }
+
+        function parseVariantsString(rawString) {
+            if (!rawString) return [];
+            return rawString.split(',').map(item => {
+                const parts = item.split(':');
+                const vName = parts[0].trim();
+                if (parts.length > 1 && !isNaN(parseFloat(parts[1]))) {
+                    return { name: vName, price: parseFloat(parts[1]) };
+                }
+                return { name: vName, price: null };
+            }).filter(v => v.name.length > 0);
+        }
+
+        function formatVariantsDisplay(variants) {
+            if (!variants || variants.length === 0) return 'None';
+            return variants.map(v => {
+                if (typeof v === 'object' && v !== null) {
+                    return v.price !== null && v.price !== undefined ? `${escapeHtml(v.name)} (£${Number(v.price).toFixed(2)})` : escapeHtml(v.name);
+                }
+                return escapeHtml(v);
+            }).join(', ');
+        }
+
+        function toggleMenu() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        }
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('nav-menu');
+            const btn = document.querySelector('.hamburger-btn');
+            if (menu && btn && !menu.contains(e.target) && !btn.contains(e.target)) {
+                menu.classList.remove('active');
+            }
+        });
+
+        function openAuthModal(tab = 'login') {
+            const menu = document.getElementById('nav-menu');
+            if (menu) menu.classList.remove('active');
+
+            const modalOverlay = document.getElementById('modal-overlay');
+            const modalBody = document.getElementById('modal-body');
+
+            modalBody.innerHTML = `
+                <div class="auth-tabs">
+                    <button class="auth-tab-btn ${tab === 'login' ? 'active' : ''}" onclick="openAuthModal('login')">Login</button>
+                    <button class="auth-tab-btn ${tab === 'signup' ? 'active' : ''}" onclick="openAuthModal('signup')">Sign Up</button>
+                </div>
+                ${tab === 'login' ? `
+                    <form onsubmit="handleUserLogin(event)">
+                        <label style="font-size:0.85rem; font-weight:bold;">First Name:</label>
+                        <input type="text" id="auth-fname" placeholder="First Name" required>
+                        <label style="font-size:0.85rem; font-weight:bold;">Password:</label>
+                        <input type="password" id="auth-pass" placeholder="Password" required>
+                        <button type="submit" class="btn">Log In</button>
+                    </form>
+                ` : `
+                    <form onsubmit="handleUserSignUp(event)">
+                        <label style="font-size:0.85rem; font-weight:bold;">First Name:</label>
+                        <input type="text" id="auth-fname" placeholder="First Name" required>
+                        <label style="font-size:0.85rem; font-weight:bold;">Password:</label>
+                        <input type="password" id="auth-pass" placeholder="Create Password" required>
+                        <button type="submit" class="btn">Create Account</button>
+                    </form>
+                `}
+            `;
+
+            modalOverlay.style.display = 'flex';
+        }
+
+        async function handleUserSignUp(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('auth-fname').value.trim();
+            const password = document.getElementById('auth-pass').value;
+
+            if (!firstName || !password) return;
+
+            const userRef = db.collection("users").doc(firstName.toLowerCase());
+            const doc = await userRef.get();
+
+            if (doc.exists) {
+                showToast("Account with this first name already exists. Please log in.", "error");
+                return;
+            }
+
+            await userRef.set({ firstName, password, createdAt: Date.now() });
+            loginUser(firstName);
+            closeModal();
+            showToast(`Account created! Welcome, ${firstName}.`, "success");
+        }
+
+        async function handleUserLogin(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('auth-fname').value.trim();
+            const password = document.getElementById('auth-pass').value;
+
+            const userRef = db.collection("users").doc(firstName.toLowerCase());
+            const doc = await userRef.get();
+
+            if (!doc.exists || doc.data().password !== password) {
+                showToast("Invalid First Name or Password.", "error");
+                return;
+            }
+
+            loginUser(firstName);
+            closeModal();
+            showToast(`Welcome back, ${firstName}!`, "success");
+        }
+
+        function loginUser(firstName) {
+            const isWorker = workers.some(w => w.name.toLowerCase() === firstName.toLowerCase());
+            currentUser = { firstName, isWorker };
+            
+            if (isWorker) {
+                isWorkerAuthenticated = true;
+            }
+
+            saveSession(firstName, isWorker);
+            updateUserInterface();
+            renderCustomerStore();
+            if (document.getElementById('orders-view').classList.contains('active')) {
+                renderDetailedOrdersView();
+            }
+        }
+
+        function updateUserInterface() {
+            const greeting = document.getElementById('user-greeting');
+            const authBtn = document.getElementById('nav-auth-btn');
+            const workerBanner = document.getElementById('worker-banner');
+
+            if (currentUser) {
+                greeting.innerText = `Signed in as: ${currentUser.firstName} ${currentUser.isWorker ? '(Worker)' : ''}`;
+                authBtn.innerText = 'Log Out';
+                authBtn.onclick = logoutUser;
+            } else {
+                greeting.innerText = 'Not signed in';
+                authBtn.innerText = 'Sign In / Sign Up';
+                authBtn.onclick = () => openAuthModal();
+            }
+
+            if (workerBanner) {
+                workerBanner.style.display = (currentUser && currentUser.isWorker) ? 'inline-block' : 'none';
+            }
+
+            updateOrderBadges();
+        }
+
+        function logoutUser() {
+            currentUser = null;
+            isWorkerAuthenticated = false;
+            localStorage.removeItem('3d_shop_user_session');
+            updateUserInterface();
+            switchMode('customer');
+            renderCustomerStore();
+            showToast("Logged out successfully.", "info");
+        }
+
+        function requestWorkerAccess(targetMode = 'worker') {
+            const menu = document.getElementById('nav-menu');
+            if (menu) menu.classList.remove('active');
+
+            if (isWorkerAuthenticated || (currentUser && currentUser.isWorker)) {
+                isWorkerAuthenticated = true;
+                switchMode(targetMode);
+                return;
+            }
+
+            openWorkerPasswordModal(targetMode);
+        }
+
+        function requestOrdersAccess() {
+            const menu = document.getElementById('nav-menu');
+            if (menu) menu.classList.remove('active');
+
+            // If authenticated as a worker OR signed in as a customer, let them enter Orders view directly
+            if (isWorkerAuthenticated || (currentUser && currentUser.isWorker) || currentUser) {
+                switchMode('orders');
+                return;
+            }
+
+            // Otherwise, ask for worker password (or let them sign in from the Orders screen)
+            switchMode('orders');
+        }
+
+        function switchMode(mode) {
+            const menu = document.getElementById('nav-menu');
+            if (menu) menu.classList.remove('active');
+
+            document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+
+            const pill = document.getElementById('current-mode-pill');
+
+            if (mode === 'customer') {
+                document.getElementById('nav-customer').classList.add('active');
+                document.getElementById('customer-view').classList.add('active');
+                if (pill) pill.innerText = 'Store';
+                renderCustomerStore();
+            } else if (mode === 'worker') {
+                document.getElementById('nav-worker').classList.add('active');
+                document.getElementById('worker-view').classList.add('active');
+                if (pill) pill.innerText = 'Worker';
+                renderWorkerDashboard();
+            } else if (mode === 'orders') {
+                document.getElementById('nav-orders').classList.add('active');
+                document.getElementById('orders-view').classList.add('active');
+                if (pill) pill.innerText = 'Orders';
+                renderDetailedOrdersView();
+            }
+        }
+
+        function getProductImages(product) {
+            if (product.images && Array.isArray(product.images) && product.images.length > 0) {
+                return product.images;
+            }
+            return [product.image || 'https://placehold.co/300x200/e6dad1/2c221e?text=No+Image'];
+        }
+
+        function getProductFilaments(product) {
+            if (product.filaments && Array.isArray(product.filaments) && product.filaments.length > 0) {
+                return product.filaments;
+            }
+            if (product.material) return [product.material];
+            return ['PLA Standard'];
+        }
+
+        function renderCustomerStore() {
+            const container = document.getElementById('customer-products');
+            const searchQuery = document.getElementById('search-input') ? document.getElementById('search-input').value.toLowerCase() : '';
+            container.innerHTML = '';
+
+            const filteredProducts = products.filter(p => {
+                const filamentsStr = getProductFilaments(p).join(' ').toLowerCase();
+                return p.name.toLowerCase().includes(searchQuery) || 
+                       p.description.toLowerCase().includes(searchQuery) ||
+                       filamentsStr.includes(searchQuery);
+            });
+
+            if (filteredProducts.length === 0) {
+                container.innerHTML = '<p>No prints available matching your search.</p>';
+                return;
+            }
+
+            filteredProducts.forEach(p => {
+                const imgList = getProductImages(p);
+                const filamentList = getProductFilaments(p);
+                const basePrice = Number(p.price);
+                const effectivePrice = getEffectivePrice(basePrice, p.id);
+
+                let priceHtml = `£${effectivePrice.toFixed(2)}`;
+                if (effectivePrice < basePrice) {
+                    priceHtml = `<span style="text-decoration: line-through; opacity: 0.6; font-size: 0.9em; margin-right: 4px;">£${basePrice.toFixed(2)}</span> £${effectivePrice.toFixed(2)}`;
+                }
+
+                const filamentTags = filamentList.map(f => `<span class="tag-pill">🧵 ${escapeHtml(f)}</span>`).join('');
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => openCustomerModal(p.id);
+                card.innerHTML = `
+                    <img src="${imgList[0]}" alt="${escapeHtml(p.name)}" onerror="this.src='https://placehold.co/300x200/e6dad1/2c221e?text=No+Image'">
+                    <div class="card-content">
+                        <div class="card-title">${escapeHtml(p.name)}</div>
+                        <div class="card-price">${priceHtml}</div>
+                        <div style="margin-bottom: 0.5rem;">${filamentTags}</div>
+                        <div class="card-desc">${escapeHtml(p.description)}</div>
+                        ${imgList.length > 1 ? `<div style="font-size: 0.8rem; color: var(--primary); font-weight: bold;">🖼️ ${imgList.length} Photos</div>` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openCustomerModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const modalOverlay = document.getElementById('modal-overlay');
+            const modalBody = document.getElementById('modal-body');
+            const imgList = getProductImages(product);
+            const filamentList = getProductFilaments(product);
+
+            let initialRawPrice = Number(product.price);
+            let variantsHtml = '';
+
+            if (product.variants && product.variants.length > 0) {
+                const firstV = product.variants[0];
+                if (typeof firstV === 'object' && firstV !== null && firstV.price !== null && firstV.price !== undefined && !isNaN(firstV.price)) {
+                    initialRawPrice = Number(firstV.price);
+                }
+
+                const optionsHtml = product.variants.map((v, idx) => {
+                    const vName = typeof v === 'object' && v !== null ? v.name : v;
+                    const rawP = (typeof v === 'object' && v !== null && v.price !== null && v.price !== undefined) ? Number(v.price) : Number(product.price);
+                    const effP = getEffectivePrice(rawP, product.id);
+                    const priceLabel = ` (£${effP.toFixed(2)})`;
+                    return `<option value="${idx}">${escapeHtml(vName)}${priceLabel}</option>`;
+                }).join('');
+
+                variantsHtml = `
+                    <div style="margin-bottom: 0.75rem;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.3rem;">Select Variant:</label>
+                        <select id="modal-variant" onchange="updateModalPrice('${product.id}')">
+                            ${optionsHtml}
+                        </select>
+                    </div>
+                `;
+            }
+
+            const initialEffectivePrice = getEffectivePrice(initialRawPrice, product.id);
+            let priceDisplayHtml = `£${initialEffectivePrice.toFixed(2)}`;
+            if (initialEffectivePrice < initialRawPrice) {
+                priceDisplayHtml = `<span style="text-decoration: line-through; opacity: 0.6; font-size: 0.9em; margin-right: 4px;">£${initialRawPrice.toFixed(2)}</span> £${initialEffectivePrice.toFixed(2)}`;
+            }
+
+            let filamentsHtml = '';
+            if (filamentList.length > 0) {
+                const filamentOptions = filamentList.map(f => `<option value="${escapeHtml(f)}">🧵 ${escapeHtml(f)}</option>`).join('');
+                filamentsHtml = `
+                    <div style="margin-bottom: 0.75rem;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.3rem;">Select Filament Material:</label>
+                        <select id="modal-filament">
+                            ${filamentOptions}
+                        </select>
+                    </div>
+                `;
+            }
+
+            let galleryHtml = '';
+            if (imgList.length > 1) {
+                galleryHtml = `<div class="gallery-container">
+                    ${imgList.map((img, idx) => `<img src="${img}" class="gallery-thumb ${idx === 0 ? 'active' : ''}" onclick="switchModalImage(this, '${img}')">`).join('')}
+                </div>`;
+            }
+
+            modalBody.innerHTML = `
+                <img id="main-modal-img" src="${imgList[0]}" alt="${escapeHtml(product.name)}" style="width: 100%; height: 240px; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem;" onerror="this.src='https://placehold.co/300x200/e6dad1/2c221e?text=No+Image'">
+                ${galleryHtml}
+                <h2 style="margin-top: 0; margin-bottom: 0.25rem;">${escapeHtml(product.name)}</h2>
+                <div class="card-price" id="modal-price-display">${priceDisplayHtml}</div>
+                <p style="opacity: 0.9; font-size: 0.95rem;">${escapeHtml(product.description)}</p>
+                
+                <hr style="border: 0; border-top: 1px solid var(--border); margin: 1rem 0;">
+
+                ${filamentsHtml}
+                ${variantsHtml}
+
+                <div style="margin-bottom: 0.75rem;">
+                    <label style="display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.3rem;">Quantity:</label>
+                    <input type="number" id="modal-qty" value="1" min="1" max="100">
+                </div>
+
+                <button class="btn" onclick="addToBasket('${product.id}')">Add to Basket</button>
+            `;
+
+            modalOverlay.style.display = 'flex';
+        }
+
+        function switchModalImage(thumbEl, src) {
+            document.getElementById('main-modal-img').src = src;
+            document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+            thumbEl.classList.add('active');
+        }
+
+        function updateModalPrice(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const variantSelect = document.getElementById('modal-variant');
+            const priceDisplay = document.getElementById('modal-price-display');
+            if (!priceDisplay) return;
+
+            let currentRawPrice = Number(product.price);
+            if (variantSelect && product.variants && product.variants.length > 0) {
+                const idx = parseInt(variantSelect.value);
+                const v = product.variants[idx];
+                if (typeof v === 'object' && v !== null && v.price !== null && v.price !== undefined && !isNaN(v.price)) {
+                    currentRawPrice = Number(v.price);
+                }
+            }
+
+            const currentEffectivePrice = getEffectivePrice(currentRawPrice, product.id);
+            if (currentEffectivePrice < currentRawPrice) {
+                priceDisplay.innerHTML = `<span style="text-decoration: line-through; opacity: 0.6; font-size: 0.9em; margin-right: 4px;">£${currentRawPrice.toFixed(2)}</span> £${currentEffectivePrice.toFixed(2)}`;
+            } else {
+                priceDisplay.innerText = `£${currentEffectivePrice.toFixed(2)}`;
+            }
+        }
+
+        function addToBasket(productId) {
+            const product = products.find(p => p.id === productId);
+            const variantSelect = document.getElementById('modal-variant');
+            const filamentSelect = document.getElementById('modal-filament');
+            const quantity = parseInt(document.getElementById('modal-qty').value) || 1;
+
+            let selectedVariantName = 'Standard';
+            let itemUnitRawPrice = Number(product.price);
+
+            if (variantSelect && product.variants && product.variants.length > 0) {
+                const idx = parseInt(variantSelect.value);
+                const v = product.variants[idx];
+                if (typeof v === 'object' && v !== null) {
+                    selectedVariantName = v.name;
+                    if (v.price !== null && v.price !== undefined && !isNaN(v.price)) {
+                        itemUnitRawPrice = Number(v.price);
+                    }
+                } else {
+                    selectedVariantName = v;
+                }
+            }
+
+            const selectedFilament = filamentSelect ? filamentSelect.value : getProductFilaments(product)[0];
+            const itemEffectivePrice = getEffectivePrice(itemUnitRawPrice, product.id);
+
+            basket.push({
+                productId: product.id,
+                name: product.name,
+                variant: selectedVariantName,
+                filament: selectedFilament,
+                quantity: quantity,
+                unitPrice: itemEffectivePrice,
+                originalUnitPrice: itemUnitRawPrice,
+                price: itemEffectivePrice * quantity
+            });
+
+            document.getElementById('basket-count').innerText = basket.length;
+            closeModal();
+            showToast(`Added ${quantity}x "${product.name}" to basket.`, 'success');
+        }
+
+        function openBasketModal() {
+            const modalOverlay = document.getElementById('modal-overlay');
+            const modalBody = document.getElementById('modal-body');
+
+            if (basket.length === 0) {
+                modalBody.innerHTML = `
+                    <h2 style="margin-top:0;">Your Basket</h2>
+                    <p>Your basket is currently empty.</p>
+                `;
+                modalOverlay.style.display = 'flex';
+                return;
+            }
+
+            let total = 0;
+            let itemsHtml = basket.map((item, index) => {
+                total += item.price;
+                return `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+                        <div>
+                            <strong>${escapeHtml(item.name)}</strong> (${escapeHtml(item.variant)})<br>
+                            <span style="font-size:0.82rem; opacity:0.85;">🧵 ${escapeHtml(item.filament || 'Standard')} • Qty: ${item.quantity} • £${item.price.toFixed(2)}</span>
+                        </div>
+                        <button class="btn btn-danger" style="width: auto; padding: 0.25rem 0.55rem; font-size: 0.8rem;" onclick="removeFromBasket(${index})">Remove</button>
+                    </div>
+                `;
+            }).join('');
+
+            const userNameValue = currentUser ? currentUser.firstName : '';
+            const workerDiscountNotice = (currentUser && currentUser.isWorker) ? `<div style="color: #276749; font-weight: bold; font-size: 0.85rem; margin-bottom: 0.5rem;">🎉 Worker Mode: 25% discount applied!</div>` : '';
+
+            modalBody.innerHTML = `
+                <h2 style="margin-top:0;">Your Basket</h2>
+                ${workerDiscountNotice}
+                <div>${itemsHtml}</div>
+                <div style="font-weight: bold; font-size: 1.15rem; margin: 1rem 0;">Total: £${total.toFixed(2)}</div>
+                
+                <div style="margin-bottom: 0.75rem;">
+                    <label style="display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.3rem;">Your Name for Order:</label>
+                    <input type="text" id="basket-cust-name" value="${escapeHtml(userNameValue)}" placeholder="Enter your name..." required>
+                </div>
+
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.3rem;">Order Notes / Special Instructions (Optional):</label>
+                    <textarea id="basket-cust-notes" rows="2" placeholder="Any color requests, delivery info, or custom notes..."></textarea>
+                </div>
+
+                <button class="btn" onclick="submitBasketOrder()">Submit Order</button>
+            `;
+
+            modalOverlay.style.display = 'flex';
+        }
+
+        function removeFromBasket(index) {
+            basket.splice(index, 1);
+            document.getElementById('basket-count').innerText = basket.length;
+            openBasketModal();
+        }
+
+        async function submitBasketOrder() {
+            const nameInput = document.getElementById('basket-cust-name');
+            const notesInput = document.getElementById('basket-cust-notes');
+            const customerName = nameInput.value.trim();
+            const orderNotes = notesInput ? notesInput.value.trim() : '';
+
+            if (!customerName) {
+                showToast('Please enter your name for the order.', 'error');
+                nameInput.focus();
+                return;
+            }
+
+            for (const item of basket) {
+                await db.collection("orders").add({
+                    customerName: customerName,
+                    customerType: (currentUser && currentUser.isWorker) ? 'Worker' : (currentUser ? 'Registered User' : 'Guest'),
+                    productId: item.productId,
+                    productName: item.name,
+                    variant: item.variant,
+                    filament: item.filament || 'PLA Standard',
+                    quantity: item.quantity,
+                    unitPrice: item.unitPrice,
+                    originalUnitPrice: item.originalUnitPrice,
+                    price: item.price,
+                    notes: orderNotes,
+                    status: 'Pending',
+                    createdAt: Date.now()
+                });
+            }
+
+            basket = [];
+            document.getElementById('basket-count').innerText = '0';
+            closeModal();
+            showToast(`Thank you, ${customerName}! Your order has been submitted.`, 'success');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').style.display = 'none';
+        }
+
+        function compressImage(file, maxWidth = 800, quality = 0.7) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.src = event.target.result;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                };
+            });
+        }
+
+        async function addProduct(e) {
+            e.preventDefault();
+            if (!isWorkerAuthenticated) return;
+            const submitBtn = document.getElementById('submit-btn');
+            const fileInput = document.getElementById('p-image');
+            const files = fileInput.files;
+
+            if (!files || files.length === 0) return;
+
+            const name = document.getElementById('p-name').value;
+            const desc = document.getElementById('p-desc').value;
+            const price = parseFloat(document.getElementById('p-price').value);
+            const rawFilaments = document.getElementById('p-filaments').value;
+            const filaments = parseFilamentsString(rawFilaments);
+            const rawVariants = document.getElementById('p-variants').value;
+            const variants = parseVariantsString(rawVariants);
+
+            try {
+                submitBtn.disabled = true;
+                submitBtn.innerText = "Processing Photos...";
+
+                const imagePromises = Array.from(files).map(f => compressImage(f));
+                const compressedImages = await Promise.all(imagePromises);
+
+                await db.collection("products").add({
+                    name, 
+                    description: desc, 
+                    price, 
+                    filaments,
+                    variants,
+                    image: compressedImages[0],
+                    images: compressedImages,
+                    createdAt: Date.now()
+                });
+
+                document.getElementById('add-product-form').reset();
+                showToast('Print added successfully!', 'success');
+            } catch (error) {
+                showToast("Failed to save product.", "error");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Add Print to Store";
+            }
+        }
+
+        function openEditModal(productId) {
+            if (!isWorkerAuthenticated) return;
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const modalOverlay = document.getElementById('modal-overlay');
+            const modalBody = document.getElementById('modal-body');
+
+            let variantString = '';
+            if (product.variants && product.variants.length > 0) {
+                variantString = product.variants.map(v => {
+                    if (typeof v === 'object' && v !== null) {
+                        return v.price !== null && v.price !== undefined ? `${v.name}: ${v.price}` : v.name;
+                    }
+                    return v;
+                }).join(', ');
+            }
+
+            const filamentString = getProductFilaments(product).join(', ');
+
+            modalBody.innerHTML = `
+                <h2 style="margin-top:0;">Edit Print</h2>
+                <form id="edit-product-form" onsubmit="saveEditedProduct(event, '${product.id}')">
+                    <label style="font-size:0.85rem; font-weight:bold;">Print Name:</label>
+                    <input type="text" id="edit-name" value="${escapeHtml(product.name)}" required>
+                    
+                    <label style="font-size:0.85rem; font-weight:bold;">Description:</label>
+                    <textarea id="edit-desc" rows="2" required>${escapeHtml(product.description)}</textarea>
+                    
+                    <label style="font-size:0.85rem; font-weight:bold;">Base Price (£):</label>
+                    <input type="number" id="edit-price" value="${product.price}" step="0.01" required>
+
+                    <label style="font-size:0.85rem; font-weight:bold;">Filaments (Comma separated):</label>
+                    <input type="text" id="edit-filaments" value="${escapeHtml(filamentString)}">
+                    
+                    <label style="font-size:0.85rem; font-weight:bold;">Variants (e.g. Red, Blue: 12.50):</label>
+                    <input type="text" id="edit-variants" value="${escapeHtml(variantString)}">
+                    
+                    <label style="font-size:0.85rem; font-weight:bold;">Replace Photos (Select Multiple):</label>
+                    <input type="file" id="edit-image" accept="image/*" multiple>
+                    
+                    <button type="submit" class="btn">Save Changes</button>
+                </form>
+            `;
+
+            modalOverlay.style.display = 'flex';
+        }
+
+        async function saveEditedProduct(e, productId) {
+            e.preventDefault();
+            if (!isWorkerAuthenticated) return;
+            const name = document.getElementById('edit-name').value;
+            const desc = document.getElementById('edit-desc').value;
+            const price = parseFloat(document.getElementById('edit-price').value);
+            const rawFilaments = document.getElementById('edit-filaments').value;
+            const filaments = parseFilamentsString(rawFilaments);
+            const rawVariants = document.getElementById('edit-variants').value;
+            const variants = parseVariantsString(rawVariants);
+            const fileInput = document.getElementById('edit-image');
+
+            let updateData = { name, description: desc, price, filaments, variants };
+
+            if (fileInput.files && fileInput.files.length > 0) {
+                const imagePromises = Array.from(fileInput.files).map(f => compressImage(f));
+                const compressedImages = await Promise.all(imagePromises);
+                updateData.image = compressedImages[0];
+                updateData.images = compressedImages;
+            }
+
+            await db.collection("products").doc(productId).update(updateData);
+            closeModal();
+            showToast('Print updated successfully!', 'success');
+        }
+
+        function deleteProduct(productId) {
+            if (!isWorkerAuthenticated) return;
+            openConfirmModal('Delete Print', 'Are you sure you want to remove this print from the store?', async () => {
+                await db.collection("products").doc(productId).delete();
+                showToast('Print removed.', 'info');
+            });
+        }
+
+        async function updateOrderStatus(orderId, newStatus) {
+            if (!isWorkerAuthenticated) return;
+            await db.collection("orders").doc(orderId).update({ status: newStatus });
+            showToast(`Order marked as ${newStatus}`, 'success');
+        }
+
+        function fulfillOrder(orderId) {
+            if (!isWorkerAuthenticated) return;
+            openConfirmModal('Complete & Remove Order', 'Confirm that this order is fulfilled and remove it from active orders?', async () => {
+                await db.collection("orders").doc(orderId).delete();
+                showToast('Order fulfilled and removed.', 'success');
+            });
+        }
+
+        /* Unified Worker Dashboard Rendering */
+        function renderWorkerDashboard() {
+            if (!isWorkerAuthenticated) return;
+
+            updateOrderBadges();
+
+            const workersTbody = document.getElementById('workers-table-body');
+            if (workersTbody) {
+                workersTbody.innerHTML = '';
+                if (workers.length === 0) {
+                    workersTbody.innerHTML = `<tr><td colspan="3" style="text-align: center;">No registered workers found.</td></tr>`;
+                } else {
+                    workers.forEach(w => {
+                        const currentRole = w.role || 'Worker';
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td><strong>${escapeHtml(w.name)}</strong></td>
+                            <td>
+                                <input type="text" value="${escapeHtml(currentRole)}" onchange="updateWorkerRole('${w.id}', this.value)" style="margin-bottom: 0; padding: 0.3rem 0.5rem; font-size: 0.85rem;">
+                            </td>
+                            <td><button class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.85rem;" onclick="deleteWorker('${w.id}')">Remove</button></td>
+                        `;
+                        workersTbody.appendChild(row);
+                    });
+                }
+            }
+
+            const container = document.getElementById('worker-products');
+            container.innerHTML = '';
+
+            products.forEach(p => {
+                const imgList = getProductImages(p);
+                const filamentList = getProductFilaments(p);
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <img src="${imgList[0]}" alt="${escapeHtml(p.name)}" onerror="this.src='https://placehold.co/300x200/e6dad1/2c221e?text=No+Image'">
+                    <div class="card-content">
+                        <div class="card-title">${escapeHtml(p.name)}</div>
+                        <div class="card-price">£${Number(p.price).toFixed(2)}</div>
+                        <div style="font-size: 0.85rem; opacity: 0.85; margin-bottom: 0.25rem;">Filaments: ${escapeHtml(filamentList.join(', '))}</div>
+                        <div style="font-size: 0.85rem; opacity: 0.85; margin-bottom: 0.5rem;">Variants: ${formatVariantsDisplay(p.variants)}</div>
+                        <div class="card-desc">${escapeHtml(p.description)}</div>
+                        <button class="btn btn-secondary" onclick="openEditModal('${p.id}')">Edit Print</button>
+                        <button class="btn btn-danger" onclick="deleteProduct('${p.id}')">Delete Print</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        /* Detailed Orders View Rendering */
+        function setOrderStatusFilter(status) {
+            currentOrderFilter = status;
+            document.querySelectorAll('.filter-pill-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-status') === status);
+            });
+            renderDetailedOrdersView();
+        }
+
+        function formatRelativeTime(timestamp) {
+            if (!timestamp) return '';
+            const diffMs = Date.now() - timestamp;
+            const mins = Math.floor(diffMs / 60000);
+            if (mins < 1) return 'Just now';
+            if (mins < 60) return `${mins}m ago`;
+            const hours = Math.floor(mins / 60);
+            if (hours < 24) return `${hours}h ago`;
+            const days = Math.floor(hours / 24);
+            return `${days}d ago`;
+        }
+
+        function renderDetailedOrdersView() {
+            const listContainer = document.getElementById('detailed-orders-list');
+            const statsGrid = document.getElementById('orders-stats-grid');
+            const heading = document.getElementById('orders-view-heading');
+            const subtitle = document.getElementById('orders-view-subtitle');
+            const headerActions = document.getElementById('orders-header-actions');
+
+            if (!listContainer || !statsGrid) return;
+
+            // Determine visible orders based on role
+            const isWorker = isWorkerAuthenticated || (currentUser && currentUser.isWorker);
+            let visibleOrders = [...orders];
+
+            if (isWorker) {
+                heading.innerText = 'Detailed Customer Orders (All Store Orders)';
+                subtitle.innerText = 'Full specification breakdown, customer notes, pricing details, and live status controls.';
+                headerActions.innerHTML = `<button class="btn btn-secondary" style="width: auto; margin-bottom: 0;" onclick="switchMode('worker')">🛠️ Back to Worker Mode</button>`;
+            } else if (currentUser) {
+                heading.innerText = `Your Orders (${currentUser.firstName})`;
+                subtitle.innerText = 'Track your active 3D print orders and status updates.';
+                headerActions.innerHTML = `<button class="btn" style="width: auto;" onclick="openWorkerPasswordModal('orders')">🔒 Worker View</button>`;
+                visibleOrders = visibleOrders.filter(o => (o.customerName || '').toLowerCase() === currentUser.firstName.toLowerCase());
+            } else {
+                heading.innerText = 'Orders & Tracking';
+                subtitle.innerText = 'Sign in to view your personal orders or unlock with the Worker Password to manage all store orders.';
+                headerActions.innerHTML = `
+                    <button class="btn btn-secondary" style="width: auto; margin-bottom: 0;" onclick="openAuthModal('login')">Sign In</button>
+                    <button class="btn" style="width: auto;" onclick="openWorkerPasswordModal('orders')">🔒 Worker Access</button>
+                `;
+                statsGrid.innerHTML = '';
+                listContainer.innerHTML = `
+                    <div class="worker-panel" style="text-align: center; padding: 2.5rem 1.5rem;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📦</div>
+                        <h3>Sign In or Unlock Worker Orders</h3>
+                        <p style="opacity: 0.85; max-width: 440px; margin: 0 auto 1.25rem auto;">
+                            Customers can sign in with their first name to view detailed tracking of their prints, and workers can unlock full order management.
+                        </p>
+                        <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+                            <button class="btn btn-secondary" style="width: auto; margin-bottom: 0;" onclick="openAuthModal('login')">Customer Sign In</button>
+                            <button class="btn" style="width: auto;" onclick="openWorkerPasswordModal('orders')">🔒 Unlock Worker Orders</button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            // Sort newest first
+            visibleOrders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            // Calculate Stats
+            const totalCount = visibleOrders.length;
+            const pendingCount = visibleOrders.filter(o => (o.status || 'Pending') === 'Pending').length;
+            const printingCount = visibleOrders.filter(o => o.status === 'Printing').length;
+            const readyCount = visibleOrders.filter(o => o.status === 'Ready').length;
+            const totalRevenue = visibleOrders.reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+
+            statsGrid.innerHTML = `
+                <div class="stat-box">
+                    <span class="stat-label">Total Orders</span>
+                    <span class="stat-value">${totalCount}</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">⏳ Pending</span>
+                    <span class="stat-value">${pendingCount}</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">🖨️ Printing</span>
+                    <span class="stat-value">${printingCount}</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">✅ Ready</span>
+                    <span class="stat-value">${readyCount}</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">${isWorker ? 'Total Value' : 'Total Spent'}</span>
+                    <span class="stat-value">£${totalRevenue.toFixed(2)}</span>
+                </div>
+            `;
+
+            // Apply status filter & search query
+            const searchQ = (document.getElementById('orders-search-input')?.value || '').toLowerCase();
+            const filtered = visibleOrders.filter(o => {
+                const status = o.status || 'Pending';
+                if (currentOrderFilter !== 'All' && status !== currentOrderFilter) return false;
+
+                if (!searchQ) return true;
+                const haystack = [
+                    o.id,
+                    o.customerName,
+                    o.productName,
+                    o.variant,
+                    o.filament,
+                    o.notes,
+                    status
+                ].filter(Boolean).join(' ').toLowerCase();
+
+                return haystack.includes(searchQ);
+            });
+
+            if (filtered.length === 0) {
+                listContainer.innerHTML = `<div class="worker-panel" style="text-align: center;"><p style="margin: 0; opacity: 0.8;">No orders found matching your current filter.</p></div>`;
+                return;
+            }
+
+            listContainer.innerHTML = '';
+
+            filtered.forEach(o => {
+                const status = o.status || 'Pending';
+                const statusClass = status === 'Ready' ? 'status-ready' : (status === 'Printing' ? 'status-printing' : 'status-pending');
+                
+                // Find matching product for image & description context
+                const matchedProduct = products.find(p => p.id === o.productId) || products.find(p => p.name === o.productName);
+                const thumbSrc = matchedProduct ? getProductImages(matchedProduct)[0] : 'https://placehold.co/150x150/e6dad1/2c221e?text=3D+Print';
+
+                const orderDateStr = o.createdAt ? new Date(o.createdAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : 'Date not recorded';
+                const relTimeStr = o.createdAt ? `(${formatRelativeTime(o.createdAt)})` : '';
+                const shortId = o.id ? o.id.slice(0, 8).toUpperCase() : 'N/A';
+
+                const qty = Number(o.quantity) || 1;
+                const totalPrice = Number(o.price) || 0;
+                const unitPrice = o.unitPrice ? Number(o.unitPrice) : (totalPrice / qty);
+                const origUnit = o.originalUnitPrice ? Number(o.originalUnitPrice) : null;
+
+                let pricingDetailHtml = `£${totalPrice.toFixed(2)} <span style="font-size:0.8rem; opacity:0.75;">(£${unitPrice.toFixed(2)} each)</span>`;
+                if (origUnit && origUnit > unitPrice + 0.009) {
+                    const savedTotal = (origUnit * qty) - totalPrice;
+                    pricingDetailHtml += `<br><span style="font-size:0.78rem; color:#276749; font-weight:700;">Saved £${savedTotal.toFixed(2)} (Orig: £${(origUnit * qty).toFixed(2)})</span>`;
+                }
+
+                const notesHtml = o.notes
+                    ? `<div class="order-notes-box"><strong>📝 Customer Notes:</strong> ${escapeHtml(o.notes)}</div>`
+                    : `<div style="font-size: 0.82rem; opacity: 0.65;">📝 No special instructions provided.</div>`;
+
+                const workerControlsHtml = isWorker ? `
+                    <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; width: 100%; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; flex: 1; min-width: 190px;">
+                            <label style="font-size: 0.82rem; font-weight: bold; white-space: nowrap;">Update Status:</label>
+                            <select onchange="updateOrderStatus('${o.id}', this.value)" style="margin-bottom: 0; padding: 0.4rem 0.6rem; font-size: 0.88rem; max-width: 160px;">
+                                <option value="Pending" ${status === 'Pending' ? 'selected' : ''}>⏳ Pending</option>
+                                <option value="Printing" ${status === 'Printing' ? 'selected' : ''}>🖨️ Printing</option>
+                                <option value="Ready" ${status === 'Ready' ? 'selected' : ''}>✅ Ready</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; gap: 0.4rem;">
+                            ${status !== 'Ready' ? `<button class="btn btn-secondary" style="width: auto; margin-bottom: 0; padding: 0.4rem 0.75rem; font-size: 0.85rem;" onclick="updateOrderStatus('${o.id}', 'Ready')">Mark Ready</button>` : ''}
+                            <button class="btn btn-danger" style="width: auto; padding: 0.4rem 0.75rem; font-size: 0.85rem;" onclick="fulfillOrder('${o.id}')">Complete & Remove</button>
+                        </div>
+                    </div>
+                ` : `
+                    <div style="font-size: 0.85rem; opacity: 0.85;">
+                        ${status === 'Pending' ? '⏳ Your order is in the print queue.' : (status === 'Printing' ? '🖨️ Your print is currently running on the 3D printer!' : '✅ Your 3D print is finished and ready!')}
+                    </div>
+                `;
+
+                const card = document.createElement('div');
+                card.className = 'order-detail-card';
+                card.innerHTML = `
+                    <div class="order-card-header">
+                        <div>
+                            <span class="order-id-tag">ORDER #${escapeHtml(shortId)}</span>
+                            <span style="font-size: 0.82rem; opacity: 0.75; margin-left: 0.5rem;">🕒 ${escapeHtml(orderDateStr)} ${escapeHtml(relTimeStr)}</span>
+                        </div>
+                        <span class="status-badge ${statusClass}">${escapeHtml(status)}</span>
+                    </div>
+
+                    <div class="order-card-body">
+                        <img src="${thumbSrc}" alt="${escapeHtml(o.productName)}" class="order-thumb" onerror="this.src='https://placehold.co/150x150/e6dad1/2c221e?text=3D+Print'">
+                        <div class="order-specs-grid">
+                            <div class="spec-item">
+                                <span class="spec-label">Customer</span>
+                                <strong>${escapeHtml(o.customerName)}</strong>
+                                ${o.customerType ? `<span class="tag-pill" style="margin-left:0.25rem; font-size:0.7rem;">${escapeHtml(o.customerType)}</span>` : ''}
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">3D Print Item</span>
+                                <strong>${escapeHtml(o.productName)}</strong> (Qty: <strong>${qty}</strong>)
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Filament & Variant</span>
+                                <span>🧵 ${escapeHtml(o.filament || 'PLA Standard')}</span><br>
+                                <span>🎨 Variant: ${escapeHtml(o.variant || 'Standard')}</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Total Price</span>
+                                <strong style="color: var(--primary); font-size: 1.05rem;">${pricingDetailHtml}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${notesHtml}
+
+                    <div class="order-card-footer">
+                        ${workerControlsHtml}
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
