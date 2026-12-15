@@ -36,68 +36,80 @@
 
         /* Christmas Theme - Light */
         [data-theme="christmas"] {
-            --bg: #f3f8f3;
+            --bg: #eef7f0;
             --card-bg: #ffffff;
-            --text: #1b4332;
-            --border: #c2e0c6;
+            --text: #143d29;
+            --border: #b6dec0;
             --primary: #c0392b;
             --primary-hover: #962d22;
             --subtle-bg: rgba(192, 57, 43, 0.08);
+            --accent-2: #1e7e48;
+            --card-glow: 0 4px 16px rgba(192, 57, 43, 0.12);
         }
 
         /* Christmas Theme - Dark */
         [data-theme="christmas"][data-mode="dark"] {
-            --bg: #0f281e;
-            --card-bg: #16382a;
-            --text: #e2f0e5;
-            --border: #23543f;
+            --bg: #0b1f17;
+            --card-bg: #133125;
+            --text: #e6f5ea;
+            --border: #255943;
             --primary: #e74c3c;
             --primary-hover: #ff6b5b;
-            --subtle-bg: rgba(231, 76, 60, 0.14);
+            --subtle-bg: rgba(231, 76, 60, 0.16);
+            --accent-2: #2ecc71;
+            --card-glow: 0 4px 18px rgba(46, 204, 113, 0.14);
         }
 
         /* Halloween Theme - Light */
         [data-theme="halloween"] {
-            --bg: #fdf8f3;
+            --bg: #fbf4ec;
             --card-bg: #ffffff;
-            --text: #2d1e2f;
-            --border: #e8d5e8;
-            --primary: #e67e22;
-            --primary-hover: #d35400;
-            --subtle-bg: rgba(230, 126, 34, 0.08);
+            --text: #2a1830;
+            --border: #e5c6eb;
+            --primary: #e66b19;
+            --primary-hover: #c95206;
+            --subtle-bg: rgba(230, 107, 25, 0.09);
+            --accent-2: #7e22ce;
+            --card-glow: 0 4px 16px rgba(126, 34, 206, 0.12);
         }
 
         /* Halloween Theme - Dark */
         [data-theme="halloween"][data-mode="dark"] {
-            --bg: #191424;
-            --card-bg: #29203a;
-            --text: #f3e8ff;
-            --border: #453463;
-            --primary: #e67e22;
-            --primary-hover: #d35400;
-            --subtle-bg: rgba(230, 126, 34, 0.14);
+            --bg: #140f1f;
+            --card-bg: #221933;
+            --text: #f5ebff;
+            --border: #473269;
+            --primary: #ff7b24;
+            --primary-hover: #ff944d;
+            --subtle-bg: rgba(255, 123, 36, 0.16);
+            --accent-2: #a855f7;
+            --card-glow: 0 4px 20px rgba(255, 123, 36, 0.18);
         }
 
         /* Easter Theme - Light */
         [data-theme="easter"] {
-            --bg: #fdf6fa;
+            --bg: #fdf4f9;
             --card-bg: #ffffff;
-            --text: #4a3e4d;
-            --border: #f4d0e3;
-            --primary: #9b51e0;
-            --primary-hover: #7b2cbf;
-            --subtle-bg: rgba(155, 81, 224, 0.08);
+            --text: #3f3147;
+            --border: #f2c6df;
+            --primary: #9333ea;
+            --primary-hover: #7922c9;
+            --subtle-bg: rgba(147, 51, 234, 0.08);
+            --accent-2: #ec4899;
+            --card-glow: 0 4px 16px rgba(236, 72, 153, 0.12);
         }
 
         /* Easter Theme - Dark */
         [data-theme="easter"][data-mode="dark"] {
-            --bg: #231929;
-            --card-bg: #32233b;
-            --text: #f7e8f8;
-            --border: #4e355c;
-            --primary: #b366ff;
-            --primary-hover: #c785ff;
-            --subtle-bg: rgba(179, 102, 255, 0.14);
+            --bg: #1f1526;
+            --card-bg: #2e1f38;
+            --text: #fae8fc;
+            --border: #523463;
+            --primary: #c084fc;
+            --primary-hover: #d8b4fe;
+            --subtle-bg: rgba(192, 132, 252, 0.16);
+            --accent-2: #f472b6;
+            --card-glow: 0 4px 18px rgba(192, 132, 252, 0.18);
         }
 
         * {
@@ -110,10 +122,151 @@
             color: var(--text);
             margin: 0;
             padding: 0 0 4.5rem 0;
-            transition: background-color 0.2s, color 0.2s;
+            transition: background-color 0.25s, color 0.25s;
             position: relative;
             min-height: 100vh;
             overflow-x: hidden;
+        }
+
+        /* Seasonal Ambient Background Patterns */
+        [data-theme="christmas"] body {
+            background-image: radial-gradient(var(--border) 1.2px, transparent 1.2px), radial-gradient(rgba(192, 57, 43, 0.15) 1.2px, var(--bg) 1.2px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+
+        [data-theme="halloween"] body {
+            background-image: radial-gradient(rgba(230, 107, 25, 0.16) 1.4px, transparent 1.4px), radial-gradient(rgba(126, 34, 206, 0.14) 1.4px, var(--bg) 1.4px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        [data-theme="easter"] body {
+            background-image: radial-gradient(rgba(236, 72, 153, 0.16) 1.5px, transparent 1.5px), radial-gradient(rgba(147, 51, 234, 0.14) 1.5px, var(--bg) 1.5px);
+            background-size: 34px 34px;
+            background-position: 0 0, 17px 17px;
+        }
+
+        /* Floating Ambient Seasonal Particles */
+        .seasonal-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 450;
+            overflow: hidden;
+        }
+
+        .seasonal-particle {
+            position: absolute;
+            top: -2.5rem;
+            user-select: none;
+            opacity: 0.72;
+            animation: seasonalFloat linear infinite;
+        }
+
+        @keyframes seasonalFloat {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            50% {
+                transform: translateY(50vh) rotate(180deg) translateX(22px);
+            }
+            90% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) translateX(-18px);
+                opacity: 0;
+            }
+        }
+
+        /* Realistic Snowfall Animation for Christmas */
+        @keyframes snowfallDrift {
+            0% {
+                transform: translateY(-2rem) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            25% {
+                transform: translateY(25vh) translateX(15px) rotate(90deg);
+            }
+            50% {
+                transform: translateY(50vh) translateX(-12px) rotate(180deg);
+            }
+            75% {
+                transform: translateY(75vh) translateX(18px) rotate(270deg);
+            }
+            90% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(105vh) translateX(-10px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .snowflake-particle {
+            position: absolute;
+            top: -2rem;
+            color: #ffffff;
+            text-shadow: 0 0 6px rgba(135, 206, 250, 0.85), 0 1px 3px rgba(0, 0, 0, 0.25);
+            user-select: none;
+            animation: snowfallDrift linear infinite;
+        }
+
+        /* Bottom Corner Seasonal Decorations */
+        .seasonal-corner {
+            position: fixed;
+            bottom: 0;
+            z-index: 880;
+            pointer-events: none;
+            user-select: none;
+            display: none;
+            align-items: flex-end;
+            line-height: 1;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
+        }
+
+        .seasonal-corner.left {
+            left: 0.35rem;
+        }
+
+        .seasonal-corner.right {
+            right: 0.35rem;
+        }
+
+        .corner-cluster {
+            display: flex;
+            align-items: flex-end;
+            gap: -0.25rem;
+        }
+
+        .corner-main {
+            font-size: clamp(3.1rem, 8vw, 4.4rem);
+            display: inline-block;
+            transform-origin: bottom center;
+            animation: cornerSway 4s ease-in-out infinite;
+        }
+
+        .corner-sub {
+            font-size: clamp(1.85rem, 5vw, 2.6rem);
+            display: inline-block;
+            margin-left: -0.45rem;
+            margin-bottom: 0.15rem;
+        }
+
+        @keyframes cornerSway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
         }
 
         /* Bottom Seasonal Decoration Bar */
@@ -128,15 +281,59 @@
             display: none;
             justify-content: space-around;
             align-items: center;
-            font-size: 1.8rem;
+            font-size: 1.75rem;
             z-index: 900;
             pointer-events: none;
             user-select: none;
+            box-shadow: 0 -4px 14px rgba(0,0,0,0.08);
+        }
+
+        .seasonal-deco-bar span {
+            display: inline-block;
+            animation: decoBob 2.6s ease-in-out infinite;
+        }
+
+        .seasonal-deco-bar span:nth-child(2) { animation-delay: 0.35s; }
+        .seasonal-deco-bar span:nth-child(3) { animation-delay: 0.7s; }
+        .seasonal-deco-bar span:nth-child(4) { animation-delay: 1.05s; }
+        .seasonal-deco-bar span:nth-child(5) { animation-delay: 1.4s; }
+
+        @keyframes decoBob {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-4px) scale(1.1); }
+        }
+
+        /* Seasonal Storefront Banner */
+        .seasonal-hero-banner {
+            display: none;
+            border-radius: 12px;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            box-shadow: var(--card-glow, 0 2px 8px rgba(0,0,0,0.05));
+        }
+
+        [data-theme="christmas"] .seasonal-hero-banner {
+            display: flex;
+            background: linear-gradient(135deg, rgba(192, 57, 43, 0.14), rgba(30, 126, 72, 0.16));
+        }
+
+        [data-theme="halloween"] .seasonal-hero-banner {
+            display: flex;
+            background: linear-gradient(135deg, rgba(230, 107, 25, 0.16), rgba(126, 34, 206, 0.18));
+        }
+
+        [data-theme="easter"] .seasonal-hero-banner {
+            display: flex;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.14), rgba(147, 51, 234, 0.15));
         }
 
         header {
             background-color: var(--card-bg);
-            border-bottom: 1px solid var(--border);
+            border-bottom: 2px solid var(--border);
             padding: 0.65rem 0.75rem;
             display: flex;
             justify-content: space-between;
@@ -145,6 +342,19 @@
             position: sticky;
             top: 0;
             z-index: 500;
+            transition: border-color 0.25s, background-color 0.25s;
+        }
+
+        [data-theme="christmas"] header {
+            border-bottom-color: var(--primary);
+        }
+
+        [data-theme="halloween"] header {
+            border-bottom-color: var(--primary);
+        }
+
+        [data-theme="easter"] header {
+            border-bottom-color: var(--primary);
         }
 
         .brand {
@@ -265,20 +475,6 @@
             font-weight: 800;
         }
 
-        .theme-select-container {
-            padding: 0.75rem 1rem;
-            border-bottom: 1px solid var(--border);
-            background: transparent;
-        }
-
-        .theme-select-container label {
-            display: block;
-            font-size: 0.8rem;
-            font-weight: bold;
-            margin-bottom: 0.3rem;
-            opacity: 0.85;
-        }
-
         main {
             max-width: 1200px;
             margin: 1.5rem auto;
@@ -309,48 +505,21 @@
         }
 
         .card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+            transform: translateY(-3px);
+            box-shadow: var(--card-glow, 0 6px 14px rgba(0,0,0,0.08));
+            border-color: var(--primary);
         }
 
-        .card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            background: var(--subtle-bg);
-        }
-
-        .card-content {
-            padding: 1rem;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .card-title {
-            font-size: 1.15rem;
-            font-weight: bold;
-            margin: 0 0 0.4rem 0;
-        }
-
-        .card-price {
-            color: var(--primary);
-            font-weight: bold;
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .card-desc {
-            font-size: 0.9rem;
-            opacity: 0.9;
-            margin-bottom: 0.75rem;
-            flex-grow: 1;
-        }
+        .card img { width: 100%; height: 200px; object-fit: cover; background: var(--subtle-bg); }
+        .card-content { padding: 1rem; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-title { font-size: 1.15rem; font-weight: 800; margin: 0 0 0.4rem 0; }
+        .card-price { color: var(--primary); font-weight: 800; font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .card-desc { font-size: 0.9rem; opacity: 0.9; margin-bottom: 0.85rem; flex-grow: 1; }
 
         .worker-discount-badge {
             background: #276749;
             color: #ffffff;
-            padding: 0.35rem 0.65rem;
+            padding: 0.3rem 0.65rem;
             border-radius: 8px;
             font-size: 0.85rem;
             font-weight: bold;
@@ -366,29 +535,25 @@
             font-size: 0.9rem;
             font-weight: bold;
             display: block;
-            margin-bottom: 0.75rem;
+            margin-bottom: 1rem;
         }
 
         .tag-pill {
             display: inline-block;
             background: var(--subtle-bg);
             color: var(--primary);
-            padding: 0.2rem 0.5rem;
+            padding: 0.18rem 0.5rem;
             border-radius: 6px;
             font-size: 0.75rem;
             margin-right: 0.25rem;
             margin-bottom: 0.25rem;
-            font-weight: 600;
+            font-weight: 700;
         }
 
-        input, textarea, select, button {
-            font-family: inherit;
-            font-size: 1rem;
-        }
-
+        input, textarea, select, button { font-family: inherit; font-size: 1rem; }
         input, textarea, select {
             width: 100%;
-            padding: 0.6rem 0.75rem;
+            padding: 0.55rem 0.65rem;
             margin-bottom: 0.75rem;
             border: 1px solid var(--border);
             border-radius: 8px;
@@ -400,7 +565,7 @@
             background: var(--primary);
             color: white;
             border: none;
-            padding: 0.65rem 1rem;
+            padding: 0.6rem 1rem;
             font-weight: bold;
             border-radius: 8px;
             cursor: pointer;
@@ -409,15 +574,12 @@
         }
 
         button.btn:hover { background: var(--primary-hover); }
-        button.btn:disabled { opacity: 0.6; cursor: not-allowed; }
         button.btn-secondary { background: #5c4d42; margin-bottom: 0.5rem; }
-        button.btn-secondary:hover { background: #483b32; }
         button.btn-danger { background: #b94a3c; }
-        button.btn-danger:hover { background: #9c3b2f; }
 
         .worker-panel {
             background: var(--card-bg);
-            padding: 1.25rem;
+            padding: 1.35rem;
             border-radius: 12px;
             border: 1px solid var(--border);
             margin-bottom: 1.5rem;
@@ -426,7 +588,7 @@
 
         .worker-panel h3 {
             margin-top: 0;
-            margin-bottom: 0.85rem;
+            margin-bottom: 1rem;
         }
 
         table {
@@ -439,23 +601,13 @@
             border: 1px solid var(--border);
         }
 
-        th, td {
-            padding: 0.75rem;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-        }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: var(--subtle-bg); color: var(--text); }
 
-        th {
-            background: var(--subtle-bg);
-            color: var(--text);
-            font-size: 0.9rem;
-        }
-
-        /* Detailed Orders View Styling */
         .orders-stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 0.85rem;
+            gap: 0.75rem;
             margin-bottom: 1.25rem;
         }
 
@@ -463,38 +615,37 @@
             background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 0.85rem 1rem;
+            padding: 0.85rem;
             display: flex;
             flex-direction: column;
+            gap: 0.25rem;
         }
 
         .stat-label {
-            font-size: 0.78rem;
-            text-transform: uppercase;
+            font-size: 0.75rem;
             font-weight: 700;
+            text-transform: uppercase;
             opacity: 0.75;
-            margin-bottom: 0.25rem;
         }
 
         .stat-value {
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 800;
             color: var(--primary);
         }
 
         .filter-bar {
             display: flex;
+            gap: 0.45rem;
             flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1.25rem;
-            align-items: center;
+            margin-bottom: 1rem;
         }
 
         .filter-pill-btn {
             background: var(--card-bg);
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 0.45rem 0.9rem;
+            padding: 0.4rem 0.85rem;
             border-radius: 999px;
             font-size: 0.85rem;
             font-weight: 700;
@@ -989,6 +1140,7 @@
     <main>
         <!-- CUSTOMER STORE VIEW -->
         <div id="customer-view" class="view-section active">
+            <div id="seasonal-hero-banner" class="seasonal-hero-banner"></div>
             <h2>Available 3D Prints</h2>
             <div id="store-discount-banner" class="sale-discount-badge" style="display: none;"></div>
             <div id="worker-banner" style="display: none;" class="worker-discount-badge">
@@ -1145,7 +1297,9 @@
             <div id="detailed-orders-list" class="detailed-order-list"></div>
         </div>
     </main>
-
+    <div id="seasonal-particles" class="seasonal-particles"></div>
+    <div id="seasonal-corner-left" class="seasonal-corner left"></div>
+    <div id="seasonal-corner-right" class="seasonal-corner right"></div>
     <div id="seasonal-deco-bar" class="seasonal-deco-bar"></div>
 
     <div id="modal-overlay">
@@ -1326,6 +1480,9 @@
         let activeProductModalId = null;
         let replyingToCommentId = null;
         let editingCommentId = null;
+        let activeGlobalTheme = 'default';
+        let activeGlobalDiscount = { active: false, percentage: 0, expiry: 0, productIds: [] };
+        let userDisplayMode = localStorage.getItem('3d_shop_display_mode') || 'light';
 
         /* Custom Non-Blocking Toast Notification */
         function showToast(message, type = 'info') {
@@ -1618,19 +1775,102 @@
             }
 
             const decoBar = document.getElementById('seasonal-deco-bar');
+            const heroBanner = document.getElementById('seasonal-hero-banner');
+            const particlesContainer = document.getElementById('seasonal-particles');
+            const cornerLeft = document.getElementById('seasonal-corner-left');
+            const cornerRight = document.getElementById('seasonal-corner-right');
+
+            const themeConfigs = {
+                christmas: {
+                    useCornerTrees: true,
+                    cornerLeftHtml: '<div class="corner-cluster"><span class="corner-main">🎄</span><span class="corner-sub">🎁</span></div>',
+                    cornerRightHtml: '<div class="corner-cluster"><span class="corner-sub" style="margin-left:0; margin-right:-0.45rem;">⛄</span><span class="corner-main">🎄</span></div>',
+                    deco: ['🎄', '🎁', '⛄', '🎅', '❄️'],
+                    particles: ['❄️', '❅', '❆', '•'],
+                    title: '🎄 Festive Christmas Collection',
+                    subtitle: 'Custom holiday ornaments, gifts & winter 3D prints!'
+                },
+                halloween: {
+                    useCornerTrees: true,
+                    cornerLeftHtml: '<div class="corner-cluster"><span class="corner-main">🎃</span><span class="corner-sub">🕷️</span></div>',
+                    cornerRightHtml: '<div class="corner-cluster"><span class="corner-sub" style="margin-left:0; margin-right:-0.45rem;">👻</span><span class="corner-main">🎃</span></div>',
+                    deco: ['🎃', '🦇', '👻', '🕷️', '🍬'],
+                    particles: ['🦇', '🎃', '✨', '👻', '🕸️'],
+                    title: '🎃 Spooky Halloween Edition',
+                    subtitle: 'Creepy figurines, glowing pumpkins & cosplay props!'
+                },
+                easter: {
+                    useCornerTrees: true,
+                    cornerLeftHtml: '<div class="corner-cluster"><span class="corner-main">🐰</span><span class="corner-sub">🥚</span></div>',
+                    cornerRightHtml: '<div class="corner-cluster"><span class="corner-sub" style="margin-left:0; margin-right:-0.45rem;">🌷</span><span class="corner-main">🐣</span></div>',
+                    deco: ['🐣', '🐰', '🥚', '🌸', '🌷'],
+                    particles: ['🌸', '🌷', '✨', '🦋', '🥚'],
+                    title: '🐣 Spring & Easter Special',
+                    subtitle: 'Pastel prints, surprise eggs & spring desk buddies!'
+                }
+            };
+
+            const cfg = themeConfigs[activeGlobalTheme];
+
+            if (cornerLeft && cornerRight) {
+                if (cfg && cfg.useCornerTrees) {
+                    cornerLeft.innerHTML = cfg.cornerLeftHtml;
+                    cornerRight.innerHTML = cfg.cornerRightHtml;
+                    cornerLeft.style.display = 'flex';
+                    cornerRight.style.display = 'flex';
+                } else {
+                    cornerLeft.style.display = 'none';
+                    cornerRight.style.display = 'none';
+                    cornerLeft.innerHTML = '';
+                    cornerRight.innerHTML = '';
+                }
+            }
+
             if (decoBar) {
-                if (activeGlobalTheme === 'christmas') {
-                    decoBar.innerHTML = '<span>🎄</span><span>🎁</span><span>⛄</span><span>🎅</span><span>🎄</span>';
-                    decoBar.style.display = 'flex';
-                } else if (activeGlobalTheme === 'halloween') {
-                    decoBar.innerHTML = '<span>🎃</span><span>🦇</span><span>👻</span><span>🕷️</span><span>🎃</span>';
-                    decoBar.style.display = 'flex';
-                } else if (activeGlobalTheme === 'easter') {
-                    decoBar.innerHTML = '<span>🐣</span><span>🐰</span><span>🥚</span><span>🌸</span><span>🐣</span>';
+                if (cfg && !cfg.useCornerTrees) {
+                    decoBar.innerHTML = cfg.deco.map(icon => `<span>${icon}</span>`).join('');
                     decoBar.style.display = 'flex';
                 } else {
                     decoBar.style.display = 'none';
                     decoBar.innerHTML = '';
+                }
+            }
+
+            if (heroBanner) {
+                if (cfg) {
+                    heroBanner.innerHTML = `
+                        <div>
+                            <div style="font-weight: 800; font-size: 1rem; color: var(--primary);">${cfg.title}</div>
+                            <div style="font-size: 0.85rem; opacity: 0.9; margin-top: 0.15rem;">${cfg.subtitle}</div>
+                        </div>
+                        <div style="font-size: 1.65rem; flex-shrink: 0;">${cfg.deco[0]}${cfg.deco[1]}</div>
+                    `;
+                } else {
+                    heroBanner.innerHTML = '';
+                }
+            }
+
+            if (particlesContainer) {
+                if (cfg) {
+                    if (particlesContainer.getAttribute('data-active-theme') !== activeGlobalTheme) {
+                        particlesContainer.setAttribute('data-active-theme', activeGlobalTheme);
+                        let pHtml = '';
+                        const isChristmas = activeGlobalTheme === 'christmas';
+                        const count = isChristmas ? 28 : 14;
+                        for (let i = 0; i < count; i++) {
+                            const emoji = cfg.particles[i % cfg.particles.length];
+                            const leftPct = ((i * (isChristmas ? 3.57 : 7.3)) % 97) + 1;
+                            const durationSec = isChristmas ? (7 + (i % 7) * 1.6) : (9 + (i % 6) * 2.2);
+                            const delaySec = -(i * 0.9);
+                            const sizeRem = isChristmas ? (0.85 + (i % 4) * 0.28) : (0.95 + (i % 3) * 0.25);
+                            const cls = isChristmas ? 'snowflake-particle' : 'seasonal-particle';
+                            pHtml += `<span class="${cls}" style="left:${leftPct}%; animation-duration:${durationSec}s; animation-delay:${delaySec}s; font-size:${sizeRem}rem;">${emoji}</span>`;
+                        }
+                        particlesContainer.innerHTML = pHtml;
+                    }
+                } else {
+                    particlesContainer.removeAttribute('data-active-theme');
+                    particlesContainer.innerHTML = '';
                 }
             }
         }
