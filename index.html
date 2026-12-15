@@ -690,6 +690,226 @@
             border-color: var(--primary);
         }
 
+        /* Full-Screen Item Detail Page Mode */
+        #modal-overlay.fullscreen-item-page {
+            padding: 0;
+            align-items: stretch;
+            justify-content: stretch;
+            background: var(--bg);
+            overflow: hidden;
+        }
+
+        #modal-overlay.fullscreen-item-page .modal-content {
+            max-width: 100%;
+            width: 100%;
+            height: 100%;
+            max-height: 100%;
+            border-radius: 0;
+            border: none;
+            padding: 0;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        #modal-overlay.fullscreen-item-page #modal-body {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        #modal-overlay.fullscreen-item-page .close-modal {
+            display: none;
+        }
+
+        .item-page-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 0.7rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .item-page-back-btn {
+            background: var(--subtle-bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 8px;
+            padding: 0.4rem 0.75rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-shrink: 0;
+        }
+
+        .item-page-header-title {
+            font-weight: 800;
+            font-size: 1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+        }
+
+        .item-page-scroll {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            padding: 1rem 1rem 6.5rem 1rem;
+        }
+
+        .item-page-inner {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .item-page-hero-img {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 0.65rem;
+            border: 1px solid var(--border);
+            background: var(--subtle-bg);
+        }
+
+        .sticky-comment-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1050;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border);
+            padding: 0.6rem 0.85rem;
+            box-shadow: 0 -4px 16px rgba(0,0,0,0.12);
+            display: none;
+        }
+
+        .sticky-comment-bar.visible {
+            display: block;
+        }
+
+        .sticky-comment-bar-inner {
+            max-width: 760px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sticky-comment-input {
+            flex: 1;
+            margin-bottom: 0 !important;
+            border-radius: 999px !important;
+            padding: 0.55rem 0.95rem !important;
+            font-size: 0.95rem;
+        }
+
+        .sticky-comment-send-btn {
+            width: auto !important;
+            border-radius: 999px !important;
+            padding: 0.55rem 1.1rem !important;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        /* Item Comments & Replies Section */
+        .comments-section {
+            margin-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+
+        .comment-card {
+            background: var(--subtle-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
+            flex-wrap: wrap;
+        }
+
+        .comment-author {
+            font-weight: 800;
+            font-size: 0.88rem;
+            color: var(--primary);
+        }
+
+        .comment-time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
+        .comment-text {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin: 0.25rem 0 0.5rem 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 0.65rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .comment-action-btn {
+            background: transparent;
+            border: none;
+            padding: 0;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .comment-action-btn.delete {
+            color: #b94a3c;
+        }
+
+        .replies-list {
+            margin-top: 0.6rem;
+            padding-left: 0.85rem;
+            border-left: 2px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .reply-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.55rem 0.7rem;
+        }
+
         #toast-container {
             position: fixed;
             bottom: 4.25rem;
@@ -1052,6 +1272,8 @@
                 // Show manual Add to Home Screen instructions (for iOS Safari or browsers without prompt)
                 const modalOverlay = document.getElementById('modal-overlay');
                 const modalBody = document.getElementById('modal-body');
+                modalOverlay.classList.remove('fullscreen-item-page');
+                activeProductModalId = null;
                 modalBody.innerHTML = `
                     <h2 style="margin-top:0;">📲 Install Web App</h2>
                     <p style="font-size:0.95rem; opacity:0.9;">Install <strong>World of Prints</strong> directly to your home screen or desktop for full-screen app access:</p>
@@ -1096,14 +1318,14 @@
         let products = [];
         let orders = [];
         let workers = [];
+        let comments = [];
         let basket = [];
         let currentUser = null;
         let isWorkerAuthenticated = false;
         let currentOrderFilter = 'All';
-
-        let activeGlobalTheme = 'default';
-        let activeGlobalDiscount = { active: false, percentage: 0, expiry: 0, productIds: [] };
-        let userDisplayMode = localStorage.getItem('3d_shop_display_mode') || 'light';
+        let activeProductModalId = null;
+        let replyingToCommentId = null;
+        let editingCommentId = null;
 
         /* Custom Non-Blocking Toast Notification */
         function showToast(message, type = 'info') {
@@ -1126,6 +1348,9 @@
         function openConfirmModal(title, message, onConfirm) {
             const modalOverlay = document.getElementById('modal-overlay');
             const modalBody = document.getElementById('modal-body');
+            modalOverlay.classList.remove('fullscreen-item-page');
+            document.body.style.overflow = '';
+            activeProductModalId = null;
 
             modalBody.innerHTML = `
                 <h2 style="margin-top: 0;">${escapeHtml(title)}</h2>
@@ -1147,6 +1372,9 @@
         function openWorkerPasswordModal(targetMode = 'worker') {
             const modalOverlay = document.getElementById('modal-overlay');
             const modalBody = document.getElementById('modal-body');
+            modalOverlay.classList.remove('fullscreen-item-page');
+            document.body.style.overflow = '';
+            activeProductModalId = null;
 
             modalBody.innerHTML = `
                 <h2 style="margin-top: 0;">🔒 Worker Verification</h2>
@@ -1422,88 +1650,23 @@
         initTheme();
         initDiscount();
 
-        db.collection("products").onSnapshot((snapshot) => {
-            products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            renderCustomerStore();
-            renderDiscountProductChecklist();
-            if (isWorkerAuthenticated) renderWorkerDashboard();
-            if (document.getElementById('orders-view').classList.contains('active')) {
-                renderDetailedOrdersView();
-            }
-        });
-
-        db.collection("orders").onSnapshot((snapshot) => {
-            orders = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            updateOrderBadges();
-            if (isWorkerAuthenticated) renderWorkerDashboard();
-            if (document.getElementById('orders-view').classList.contains('active')) {
-                renderDetailedOrdersView();
-            }
-        });
-
-        db.collection("workers").onSnapshot((snapshot) => {
-            workers = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            checkSavedSession();
-            if (isWorkerAuthenticated) renderWorkerDashboard();
-        });
-
         function updateOrderBadges() {
+            const count = orders.length;
             const navBadge = document.getElementById('nav-orders-count');
-            const workerBtnBadge = document.getElementById('worker-btn-order-count');
-
-            if (workerBtnBadge) {
-                workerBtnBadge.innerText = orders.length;
-            }
+            const workerBtnCount = document.getElementById('worker-btn-order-count');
+            const isWorker = isWorkerAuthenticated || (currentUser && currentUser.isWorker);
 
             if (navBadge) {
-                if (isWorkerAuthenticated && orders.length > 0) {
-                    navBadge.innerText = orders.length;
+                if (isWorker && count > 0) {
+                    navBadge.innerText = count;
                     navBadge.style.display = 'inline-block';
                 } else {
                     navBadge.style.display = 'none';
                 }
             }
-        }
-
-        async function addWorker(e) {
-            e.preventDefault();
-            if (!isWorkerAuthenticated) return;
-            const nameInput = document.getElementById('w-name');
-            const roleInput = document.getElementById('w-role');
-            const workerName = nameInput.value.trim();
-            const workerRole = roleInput.value.trim();
-
-            if (!workerName) return;
-
-            const existing = workers.find(w => w.name.toLowerCase() === workerName.toLowerCase());
-            if (existing) {
-                showToast('Worker already exists in the list!', 'error');
-                return;
+            if (workerBtnCount) {
+                workerBtnCount.innerText = count;
             }
-
-            await db.collection("workers").add({
-                name: workerName,
-                role: workerRole || 'Worker',
-                createdAt: Date.now()
-            });
-
-            nameInput.value = '';
-            roleInput.value = '';
-            showToast(`Added worker ${workerName} (${workerRole || 'Worker'})`, 'success');
-        }
-
-        async function updateWorkerRole(workerId, newRole) {
-            if (!isWorkerAuthenticated) return;
-            await db.collection("workers").doc(workerId).update({ role: newRole });
-            showToast('Worker role updated.', 'success');
-        }
-
-        function deleteWorker(workerId) {
-            if (!isWorkerAuthenticated) return;
-            openConfirmModal('Remove Worker', 'Remove worker authorization for this user?', async () => {
-                await db.collection("workers").doc(workerId).delete();
-                showToast('Worker removed.', 'info');
-            });
         }
 
         function saveSession(firstName, isWorker) {
@@ -1563,7 +1726,8 @@
         }
 
         function toggleMenu() {
-            document.getElementById('nav-menu').classList.toggle('active');
+            const menu = document.getElementById('nav-menu');
+            if (menu) menu.classList.toggle('active');
         }
 
         document.addEventListener('click', (e) => {
@@ -1574,12 +1738,48 @@
             }
         });
 
+        db.collection("products").onSnapshot((snapshot) => {
+            products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            renderCustomerStore();
+            renderDiscountProductChecklist();
+            if (isWorkerAuthenticated) renderWorkerDashboard();
+            if (document.getElementById('orders-view').classList.contains('active')) {
+                renderDetailedOrdersView();
+            }
+        });
+
+        db.collection("orders").onSnapshot((snapshot) => {
+            orders = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            updateOrderBadges();
+            if (isWorkerAuthenticated) renderWorkerDashboard();
+            if (document.getElementById('orders-view').classList.contains('active')) {
+                renderDetailedOrdersView();
+            }
+        });
+
+        db.collection("workers").onSnapshot((snapshot) => {
+            workers = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            checkSavedSession();
+            if (isWorkerAuthenticated) renderWorkerDashboard();
+        });
+
+        db.collection("comments").onSnapshot((snapshot) => {
+            comments = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            renderCustomerStore();
+            if (activeProductModalId && document.getElementById('modal-overlay').style.display === 'flex') {
+                renderModalComments(activeProductModalId);
+            }
+        });
+
         function openAuthModal(tab = 'login') {
             const menu = document.getElementById('nav-menu');
             if (menu) menu.classList.remove('active');
 
             const modalOverlay = document.getElementById('modal-overlay');
             const modalBody = document.getElementById('modal-body');
+            modalOverlay.classList.remove('fullscreen-item-page');
+            document.body.style.overflow = '';
+            activeProductModalId = null;
 
             modalBody.innerHTML = `
                 <div class="auth-tabs">
@@ -1786,6 +1986,7 @@
                 const filamentList = getProductFilaments(p);
                 const basePrice = Number(p.price);
                 const effectivePrice = getEffectivePrice(basePrice, p.id);
+                const commentCount = comments.filter(c => c.productId === p.id).length;
 
                 let priceHtml = `£${effectivePrice.toFixed(2)}`;
                 if (effectivePrice < basePrice) {
@@ -1804,7 +2005,10 @@
                         <div class="card-price">${priceHtml}</div>
                         <div style="margin-bottom: 0.5rem;">${filamentTags}</div>
                         <div class="card-desc">${escapeHtml(p.description)}</div>
-                        ${imgList.length > 1 ? `<div style="font-size: 0.8rem; color: var(--primary); font-weight: bold;">🖼️ ${imgList.length} Photos</div>` : ''}
+                        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--primary); font-weight: bold;">
+                            <span>${imgList.length > 1 ? `🖼️ ${imgList.length} Photos` : ''}</span>
+                            <span>💬 ${commentCount} ${commentCount === 1 ? 'Comment' : 'Comments'}</span>
+                        </div>
                     </div>
                 `;
                 container.appendChild(card);
@@ -1815,8 +2019,15 @@
             const product = products.find(p => p.id === productId);
             if (!product) return;
 
+            activeProductModalId = productId;
+            replyingToCommentId = null;
+            editingCommentId = null;
+
             const modalOverlay = document.getElementById('modal-overlay');
             const modalBody = document.getElementById('modal-body');
+            modalOverlay.classList.add('fullscreen-item-page');
+            document.body.style.overflow = 'hidden';
+
             const imgList = getProductImages(product);
             const filamentList = getProductFilaments(product);
 
@@ -1874,26 +2085,309 @@
             }
 
             modalBody.innerHTML = `
-                <img id="main-modal-img" src="${imgList[0]}" alt="${escapeHtml(product.name)}" style="width: 100%; height: 240px; object-fit: cover; border-radius: 8px; margin-bottom: 0.5rem;" onerror="this.src='https://placehold.co/300x200/e6dad1/2c221e?text=No+Image'">
-                ${galleryHtml}
-                <h2 style="margin-top: 0; margin-bottom: 0.25rem;">${escapeHtml(product.name)}</h2>
-                <div class="card-price" id="modal-price-display">${priceDisplayHtml}</div>
-                <p style="opacity: 0.9; font-size: 0.95rem;">${escapeHtml(product.description)}</p>
-                
-                <hr style="border: 0; border-top: 1px solid var(--border); margin: 1rem 0;">
-
-                ${filamentsHtml}
-                ${variantsHtml}
-
-                <div style="margin-bottom: 0.75rem;">
-                    <label style="display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.3rem;">Quantity:</label>
-                    <input type="number" id="modal-qty" value="1" min="1" max="100">
+                <div class="item-page-header">
+                    <button type="button" class="item-page-back-btn" onclick="closeModal()">← Back</button>
+                    <div class="item-page-header-title">${escapeHtml(product.name)}</div>
+                    <button type="button" class="icon-btn" onclick="closeModal(); openBasketModal();" title="View Basket">
+                        🛒<span class="basket-count-badge">${basket.length}</span>
+                    </button>
                 </div>
 
-                <button class="btn" onclick="addToBasket('${product.id}')">Add to Basket</button>
+                <div id="item-page-scroll-container" class="item-page-scroll" onscroll="updateStickyCommentBarVisibility()">
+                    <div class="item-page-inner">
+                        <img id="main-modal-img" src="${imgList[0]}" alt="${escapeHtml(product.name)}" class="item-page-hero-img" onerror="this.src='https://placehold.co/300x200/e6dad1/2c221e?text=No+Image'">
+                        ${galleryHtml}
+                        <h2 style="margin-top: 0.25rem; margin-bottom: 0.25rem; font-size: 1.45rem;">${escapeHtml(product.name)}</h2>
+                        <div class="card-price" id="modal-price-display" style="font-size: 1.25rem;">${priceDisplayHtml}</div>
+                        <p style="opacity: 0.9; font-size: 0.95rem; line-height: 1.5;">${escapeHtml(product.description)}</p>
+                        
+                        <div class="worker-panel" style="margin-top: 1rem;">
+                            ${filamentsHtml}
+                            ${variantsHtml}
+
+                            <div style="margin-bottom: 0.75rem;">
+                                <label style="display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.3rem;">Quantity:</label>
+                                <input type="number" id="modal-qty" value="1" min="1" max="100">
+                            </div>
+
+                            <button class="btn" onclick="addToBasket('${product.id}')">Add to Basket</button>
+                        </div>
+
+                        <div id="modal-comments-section" class="comments-section"></div>
+                    </div>
+                </div>
+
+                <div id="sticky-comment-bar" class="sticky-comment-bar"></div>
             `;
 
             modalOverlay.style.display = 'flex';
+            renderModalComments(product.id);
+            setTimeout(updateStickyCommentBarVisibility, 60);
+        }
+
+        function updateStickyCommentBarVisibility() {
+            const scrollContainer = document.getElementById('item-page-scroll-container');
+            const commentsSection = document.getElementById('modal-comments-section');
+            const stickyBar = document.getElementById('sticky-comment-bar');
+
+            if (!scrollContainer || !commentsSection || !stickyBar) return;
+
+            const containerRect = scrollContainer.getBoundingClientRect();
+            const commentsRect = commentsSection.getBoundingClientRect();
+
+            // Show the bottom typing bar when the comments section enters the visible viewport
+            const isCommentsVisible = commentsRect.top <= containerRect.bottom - 20 || scrollContainer.scrollHeight <= scrollContainer.clientHeight + 20;
+            stickyBar.classList.toggle('visible', isCommentsVisible);
+        }
+
+        /* Item Comments & Replies System */
+        function renderModalComments(productId) {
+            const container = document.getElementById('modal-comments-section');
+            const stickyBar = document.getElementById('sticky-comment-bar');
+            if (!container) return;
+
+            const itemComments = comments
+                .filter(c => c.productId === productId)
+                .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+            const topLevelComments = itemComments.filter(c => !c.parentId);
+            const repliesByParent = {};
+            itemComments.filter(c => c.parentId).forEach(r => {
+                if (!repliesByParent[r.parentId]) repliesByParent[r.parentId] = [];
+                repliesByParent[r.parentId].push(r);
+            });
+
+            if (stickyBar) {
+                if (currentUser) {
+                    stickyBar.innerHTML = `
+                        <form onsubmit="submitItemComment(event, '${productId}', null)" class="sticky-comment-bar-inner">
+                            <input type="text" id="new-comment-input" class="sticky-comment-input" placeholder="Comment as ${escapeHtml(currentUser.firstName)}..." required>
+                            <button type="submit" class="btn sticky-comment-send-btn">Post</button>
+                        </form>
+                    `;
+                } else {
+                    stickyBar.innerHTML = `
+                        <div class="sticky-comment-bar-inner" style="justify-content: space-between;">
+                            <span style="font-size: 0.85rem; font-weight: 700;">Sign in to join the discussion</span>
+                            <div style="display: flex; gap: 0.4rem;">
+                                <button type="button" class="btn" style="width: auto; padding: 0.4rem 0.85rem; font-size: 0.82rem;" onclick="openAuthModal('login')">Sign In</button>
+                                <button type="button" class="btn btn-secondary" style="width: auto; margin-bottom: 0; padding: 0.4rem 0.85rem; font-size: 0.82rem;" onclick="openAuthModal('signup')">Sign Up</button>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            let listHtml = '';
+            if (topLevelComments.length === 0) {
+                listHtml = `<p style="font-size: 0.88rem; opacity: 0.7; margin: 0;">No comments yet. Be the first to comment below!</p>`;
+            } else {
+                listHtml = topLevelComments.map(c => {
+                    const isOwner = currentUser && (c.authorName || '').toLowerCase() === currentUser.firstName.toLowerCase();
+                    const canDelete = isOwner || isWorkerAuthenticated || (currentUser && currentUser.isWorker);
+                    const timeLabel = c.createdAt ? formatRelativeTime(c.createdAt) : '';
+                    const editedTag = c.updatedAt ? ' (edited)' : '';
+                    const workerBadge = c.isWorker ? `<span class="tag-pill" style="font-size: 0.68rem; padding: 0.1rem 0.35rem; margin-left: 0.3rem;">Worker</span>` : '';
+
+                    let bodyContent = `<div class="comment-text">${escapeHtml(c.text)}</div>`;
+                    if (editingCommentId === c.id && isOwner) {
+                        bodyContent = `
+                            <form onsubmit="saveEditedComment(event, '${c.id}')" style="margin-top: 0.4rem;">
+                                <textarea id="edit-comment-input-${c.id}" rows="2" required style="margin-bottom: 0.4rem;">${escapeHtml(c.text)}</textarea>
+                                <div style="display: flex; gap: 0.4rem;">
+                                    <button type="submit" class="btn" style="width: auto; padding: 0.3rem 0.75rem; font-size: 0.82rem;">Save</button>
+                                    <button type="button" class="btn btn-secondary" style="width: auto; margin-bottom: 0; padding: 0.3rem 0.75rem; font-size: 0.82rem;" onclick="cancelCommentEdit()">Cancel</button>
+                                </div>
+                            </form>
+                        `;
+                    }
+
+                    let replyBoxHtml = '';
+                    if (replyingToCommentId === c.id && currentUser) {
+                        replyBoxHtml = `
+                            <form onsubmit="submitItemComment(event, '${productId}', '${c.id}')" style="margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px dashed var(--border);">
+                                <textarea id="reply-input-${c.id}" rows="2" placeholder="Reply to ${escapeHtml(c.authorName)}..." required style="margin-bottom: 0.4rem; font-size: 0.88rem;"></textarea>
+                                <div style="display: flex; gap: 0.4rem;">
+                                    <button type="submit" class="btn" style="width: auto; padding: 0.3rem 0.75rem; font-size: 0.82rem;">Post Reply</button>
+                                    <button type="button" class="btn btn-secondary" style="width: auto; margin-bottom: 0; padding: 0.3rem 0.75rem; font-size: 0.82rem;" onclick="cancelCommentReply()">Cancel</button>
+                                </div>
+                            </form>
+                        `;
+                    }
+
+                    const childReplies = repliesByParent[c.id] || [];
+                    let repliesHtml = '';
+                    if (childReplies.length > 0) {
+                        repliesHtml = `<div class="replies-list">` + childReplies.map(r => {
+                            const isReplyOwner = currentUser && (r.authorName || '').toLowerCase() === currentUser.firstName.toLowerCase();
+                            const canDeleteReply = isReplyOwner || isWorkerAuthenticated || (currentUser && currentUser.isWorker);
+                            const rTime = r.createdAt ? formatRelativeTime(r.createdAt) : '';
+                            const rEdited = r.updatedAt ? ' (edited)' : '';
+                            const rWorkerBadge = r.isWorker ? `<span class="tag-pill" style="font-size: 0.65rem; padding: 0.08rem 0.3rem; margin-left: 0.25rem;">Worker</span>` : '';
+
+                            let rBody = `<div class="comment-text" style="font-size: 0.85rem;">${escapeHtml(r.text)}</div>`;
+                            if (editingCommentId === r.id && isReplyOwner) {
+                                rBody = `
+                                    <form onsubmit="saveEditedComment(event, '${r.id}')" style="margin-top: 0.35rem;">
+                                        <textarea id="edit-comment-input-${r.id}" rows="2" required style="margin-bottom: 0.35rem; font-size: 0.85rem;">${escapeHtml(r.text)}</textarea>
+                                        <div style="display: flex; gap: 0.4rem;">
+                                            <button type="submit" class="btn" style="width: auto; padding: 0.25rem 0.65rem; font-size: 0.8rem;">Save</button>
+                                            <button type="button" class="btn btn-secondary" style="width: auto; margin-bottom: 0; padding: 0.25rem 0.65rem; font-size: 0.8rem;" onclick="cancelCommentEdit()">Cancel</button>
+                                        </div>
+                                    </form>
+                                `;
+                            }
+
+                            return `
+                                <div class="reply-card">
+                                    <div class="comment-header">
+                                        <span class="comment-author" style="font-size: 0.82rem;">↳ ${escapeHtml(r.authorName)}${rWorkerBadge}</span>
+                                        <span class="comment-time">${escapeHtml(rTime)}${rEdited}</span>
+                                    </div>
+                                    ${rBody}
+                                    <div class="comment-actions">
+                                        ${isReplyOwner && editingCommentId !== r.id ? `<button type="button" class="comment-action-btn" onclick="startEditComment('${r.id}')">Edit</button>` : ''}
+                                        ${canDeleteReply ? `<button type="button" class="comment-action-btn delete" onclick="deleteItemComment('${r.id}')">Delete</button>` : ''}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('') + `</div>`;
+                    }
+
+                    return `
+                        <div class="comment-card">
+                            <div class="comment-header">
+                                <span class="comment-author">${escapeHtml(c.authorName)}${workerBadge}</span>
+                                <span class="comment-time">${escapeHtml(timeLabel)}${editedTag}</span>
+                            </div>
+                            ${bodyContent}
+                            <div class="comment-actions">
+                                ${currentUser ? `<button type="button" class="comment-action-btn" onclick="startReplyComment('${c.id}')">Reply</button>` : ''}
+                                ${isOwner && editingCommentId !== c.id ? `<button type="button" class="comment-action-btn" onclick="startEditComment('${c.id}')">Edit</button>` : ''}
+                                ${canDelete ? `<button type="button" class="comment-action-btn delete" onclick="deleteItemComment('${c.id}')">Delete</button>` : ''}
+                            </div>
+                            ${replyBoxHtml}
+                            ${repliesHtml}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            container.innerHTML = `
+                <h3 style="margin: 0 0 0.75rem 0; font-size: 1.1rem;">💬 Comments (${itemComments.length})</h3>
+                <div>${listHtml}</div>
+            `;
+            updateStickyCommentBarVisibility();
+        }
+
+        async function submitItemComment(e, productId, parentId = null) {
+            e.preventDefault();
+            if (!currentUser) {
+                showToast('Please sign in with an account to comment.', 'error');
+                return;
+            }
+
+            const inputEl = parentId
+                ? document.getElementById(`reply-input-${parentId}`)
+                : document.getElementById('new-comment-input');
+
+            if (!inputEl) return;
+            const text = inputEl.value.trim();
+            if (!text) return;
+
+            await db.collection("comments").add({
+                productId: productId,
+                parentId: parentId || null,
+                authorName: currentUser.firstName,
+                isWorker: Boolean(currentUser.isWorker),
+                text: text,
+                createdAt: Date.now()
+            });
+
+            replyingToCommentId = null;
+            showToast(parentId ? 'Reply posted!' : 'Comment posted!', 'success');
+        }
+
+        function startReplyComment(commentId) {
+            if (!currentUser) {
+                showToast('Sign in to reply to comments.', 'error');
+                return;
+            }
+            replyingToCommentId = commentId;
+            editingCommentId = null;
+            if (activeProductModalId) renderModalComments(activeProductModalId);
+            setTimeout(() => {
+                const box = document.getElementById(`reply-input-${commentId}`);
+                if (box) box.focus();
+            }, 30);
+        }
+
+        function cancelCommentReply() {
+            replyingToCommentId = null;
+            if (activeProductModalId) renderModalComments(activeProductModalId);
+        }
+
+        function startEditComment(commentId) {
+            editingCommentId = commentId;
+            replyingToCommentId = null;
+            if (activeProductModalId) renderModalComments(activeProductModalId);
+            setTimeout(() => {
+                const box = document.getElementById(`edit-comment-input-${commentId}`);
+                if (box) box.focus();
+            }, 30);
+        }
+
+        function cancelCommentEdit() {
+            editingCommentId = null;
+            if (activeProductModalId) renderModalComments(activeProductModalId);
+        }
+
+        async function saveEditedComment(e, commentId) {
+            e.preventDefault();
+            if (!currentUser) return;
+
+            const comment = comments.find(c => c.id === commentId);
+            if (!comment) return;
+
+            if ((comment.authorName || '').toLowerCase() !== currentUser.firstName.toLowerCase()) {
+                showToast('You can only edit your own comments.', 'error');
+                return;
+            }
+
+            const inputEl = document.getElementById(`edit-comment-input-${commentId}`);
+            if (!inputEl) return;
+            const updatedText = inputEl.value.trim();
+            if (!updatedText) return;
+
+            await db.collection("comments").doc(commentId).update({
+                text: updatedText,
+                updatedAt: Date.now()
+            });
+
+            editingCommentId = null;
+            showToast('Comment updated.', 'success');
+        }
+
+        async function deleteItemComment(commentId) {
+            const comment = comments.find(c => c.id === commentId);
+            if (!comment) return;
+
+            const isOwner = currentUser && (comment.authorName || '').toLowerCase() === currentUser.firstName.toLowerCase();
+            const isWorker = isWorkerAuthenticated || (currentUser && currentUser.isWorker);
+
+            if (!isOwner && !isWorker) {
+                showToast('You can only delete your own comments.', 'error');
+                return;
+            }
+
+            // Delete child replies if deleting a top-level comment
+            const childReplies = comments.filter(c => c.parentId === commentId);
+            for (const reply of childReplies) {
+                await db.collection("comments").doc(reply.id).delete();
+            }
+
+            await db.collection("comments").doc(commentId).delete();
+            showToast('Comment deleted.', 'info');
         }
 
         function switchModalImage(thumbEl, src) {
@@ -1972,6 +2466,12 @@
             const modalOverlay = document.getElementById('modal-overlay');
             const modalBody = document.getElementById('modal-body');
 
+            modalOverlay.classList.remove('fullscreen-item-page');
+            document.body.style.overflow = '';
+            activeProductModalId = null;
+            replyingToCommentId = null;
+            editingCommentId = null;
+
             if (basket.length === 0) {
                 modalBody.innerHTML = `
                     <h2 style="margin-top:0;">Your Basket</h2>
@@ -1988,7 +2488,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
                         <div>
                             <strong>${escapeHtml(item.name)}</strong> (${escapeHtml(item.variant)})<br>
-                            <span style="font-size:0.82rem; opacity:0.85;">🧵 ${escapeHtml(item.filament || 'Standard')} • Qty: ${item.quantity} • £${item.price.toFixed(2)}</span>
+                            <span style="font-size:0.8rem; opacity:0.8;">🧵 ${escapeHtml(item.filament || 'PLA Standard')} | Qty: ${item.quantity} - £${item.price.toFixed(2)}</span>
                         </div>
                         <button class="btn btn-danger" style="width: auto; padding: 0.25rem 0.55rem; font-size: 0.8rem;" onclick="removeFromBasket(${index})">Remove</button>
                     </div>
@@ -1996,7 +2496,9 @@
             }).join('');
 
             const userNameValue = currentUser ? currentUser.firstName : '';
-            const workerDiscountNotice = (currentUser && currentUser.isWorker) ? `<div style="color: #276749; font-weight: bold; font-size: 0.85rem; margin-bottom: 0.5rem;">🎉 Worker Mode: 25% discount applied!</div>` : '';
+            const workerDiscountNotice = (currentUser && currentUser.isWorker)
+                ? `<div style="color: #276749; font-weight: bold; font-size: 0.85rem; margin-bottom: 0.5rem;">🎉 Worker Mode: 25% discount applied!</div>`
+                : '';
 
             modalBody.innerHTML = `
                 <h2 style="margin-top:0;">Your Basket</h2>
@@ -2063,7 +2565,13 @@
         }
 
         function closeModal() {
-            document.getElementById('modal-overlay').style.display = 'none';
+            const modalOverlay = document.getElementById('modal-overlay');
+            modalOverlay.style.display = 'none';
+            modalOverlay.classList.remove('fullscreen-item-page');
+            document.body.style.overflow = '';
+            activeProductModalId = null;
+            replyingToCommentId = null;
+            editingCommentId = null;
         }
 
         function compressImage(file, maxWidth = 800, quality = 0.7) {
@@ -2146,6 +2654,8 @@
 
             const modalOverlay = document.getElementById('modal-overlay');
             const modalBody = document.getElementById('modal-body');
+            modalOverlay.classList.remove('fullscreen-item-page');
+            activeProductModalId = null;
 
             let variantString = '';
             if (product.variants && product.variants.length > 0) {
@@ -2505,6 +3015,11 @@
                 listContainer.appendChild(card);
             });
         }
+
+        window.onload = function () {
+            checkSavedSession();
+            renderCustomerStore();
+        };
     </script>
 </body>
 </html>
