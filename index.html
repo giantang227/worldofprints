@@ -1297,6 +1297,11 @@
             <div id="detailed-orders-list" class="detailed-order-list"></div>
         </div>
     </main>
+
+    <footer style="text-align: center; padding: 1.5rem 1rem 3.5rem 1rem; margin-top: 2rem; border-top: 1px solid var(--border); font-size: 0.85rem; opacity: 0.75;">
+        &copy; 2026 World of Prints. All rights reserved.
+    </footer>
+
     <div id="seasonal-particles" class="seasonal-particles"></div>
     <div id="seasonal-corner-left" class="seasonal-corner left"></div>
     <div id="seasonal-corner-right" class="seasonal-corner right"></div>
@@ -1483,7 +1488,69 @@
         let activeGlobalTheme = 'default';
         let activeGlobalDiscount = { active: false, percentage: 0, expiry: 0, productIds: [] };
         let userDisplayMode = localStorage.getItem('3d_shop_display_mode') || 'light';
+        let activeUserCurrency = 'GBP';
+        let userDocUnsubscribe = null;
 
+        const CURRENCY_CONFIG = {
+            GBP: { symbol: '£', rate: 1 },
+            USD: { symbol: '$', rate: 1.27 },
+            EUR: { symbol: '€', rate: 1.17 },
+            CAD: { symbol: 'CA$', rate: 1.75 },
+            AUD: { symbol: 'A$', rate: 1.94 },
+            JPY: { symbol: '¥', rate: 193 }
+        };
+
+        function formatCurrency(gbpAmount) {
+            const code = (activeUserCurrency || 'GBP').toUpperCase();
+            const cfg = CURRENCY_CONFIG[code] || { symbol: `${code} `, rate: 1 };
+            const converted = Number(gbpAmount || 0) * cfg.rate;
+            if (code === 'JPY') {
+                return `${cfg.symbol}${Math.round(converted).toLocaleString()}`;
+            }
+            return `${cfg.symbol}${converted.toFixed(2)}`;
+        }
+
+        function subscribeToUserPreferences(firstName) {
+            if (userDocUnsubscribe) {
+                userDocUnsubscribe();
+                userDocUnsubscribe = null;
+            }
+            if (!firstName) return;
+
+            userDocUnsubscribe = db.collection("users").doc(firstName.toLowerCase()).onSnapshot((doc) => {
+                if (!doc.exists) return;
+                const data = doc.data();
+                let changed = false;
+
+                if (data.currency && data.currency !== activeUserCurrency) {
+                    activeUserCurrency = data.currency;
+                    if (currentUser) currentUser.currency = data.currency;
+                    changed = true;
+                }
+
+                if (data.colorTheme && data.colorTheme !== userDisplayMode) {
+                    userDisplayMode = data.colorTheme;
+                    localStorage.setItem('3d_shop_display_mode', userDisplayMode);
+                    if (currentUser) currentUser.colorTheme = data.colorTheme;
+                    applyStyles();
+                    changed = true;
+                }
+
+                if (changed && currentUser) {
+                    saveSession(currentUser.firstName, currentUser.isWorker, {
+                        currency: activeUserCurrency,
+                        colorTheme: userDisplayMode
+                    });
+                    renderCustomerStore();
+                    if (activeProductModalId && document.getElementById('modal-overlay').style.display === 'flex') {
+                        updateModalPrice(activeProductModalId);
+                    }
+                    if (document.getElementById('orders-view').classList.contains('active')) {
+                        renderDetailedOrdersView();
+                    }
+                }
+            });
+        }
         /* Custom Non-Blocking Toast Notification */
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
@@ -1657,7 +1724,7 @@
                 html += `
                     <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; margin-bottom: 0.3rem; cursor: pointer;">
                         <input type="checkbox" class="discount-prod-cb" value="${p.id}" ${isChecked} style="width: auto; margin-bottom: 0;">
-                        <span>${escapeHtml(p.name)} (£${Number(p.price).toFixed(2)})</span>
+                        <span>${escapeHtml(p.name)} (${formatCurrency(p.price)})</span>
                     </label>
                 `;
             });
@@ -1909,10 +1976,12 @@
             }
         }
 
-        function saveSession(firstName, isWorker) {
+        function saveSession(firstName, isWorker, prefs = null) {
             const sessionData = {
                 firstName: firstName,
                 isWorker: isWorker,
+                currency: (prefs && prefs.currency) ? prefs.currency : activeUserCurrency,
+                colorTheme: (prefs && prefs.colorTheme) ? prefs.colorTheme : userDisplayMode,
                 expiry: Date.now() + SESSION_DURATION_MS
             };
             localStorage.setItem('3d_shop_user_session', JSON.stringify(sessionData));
@@ -1925,7 +1994,19 @@
             try {
                 const session = JSON.parse(raw);
                 if (Date.now() < session.expiry) {
-                    currentUser = { firstName: session.firstName, isWorker: session.isWorker };
+                    if (session.currency) {
+                        activeUserCurrency = session.currency;
+                    }
+                    if (session.colorTheme) {
+                        userDisplayMode = session.colorTheme;
+                        applyStyles();
+                    }
+                    currentUser = {
+                        firstName: session.firstName,
+                        isWorker: session.isWorker,
+                        currency: activeUserCurrency,
+                        colorTheme: userDisplayMode
+                    };
                     if (session.isWorker) {
                         isWorkerAuthenticated = true;
                     }
@@ -2003,6 +2084,80 @@
             if (isWorkerAuthenticated) renderWorkerDashboard();
         });
 
+        async function addWorker(e) {
+            e.preventDefault();
+            if (!isWorkerAuthenticated) {
+                showToast('Worker authorization required.', 'error');
+                return;
+            }
+            const nameInput = document.getElementById('w-name');
+            const roleInput = document.getElementById('w-role');
+            const workerName = nameInput.value.trim();
+            const workerRole = roleInput.value.trim();
+
+            if (!workerName) return;
+
+            const existing = workers.find(w => (w.name || '').toLowerCase() === workerName.toLowerCase());
+            if (existing) {
+                showToast('Worker already exists in the list!', 'error');
+                return;
+            }
+
+            try {
+                await db.collection("workers").add({
+                    name: workerName,
+                    role: workerRole || 'Worker',
+                    createdAt: Date.now()
+                });
+
+                nameInput.value = '';
+                roleInput.value = '';
+                showToast(`Added worker ${workerName} (${workerRole || 'Worker'})`, 'success');
+            } catch (err) {
+                showToast('Failed to add worker.', 'error');
+            }
+        }
+
+        async function saveWorkerRole(workerId) {
+            if (!isWorkerAuthenticated) return;
+            const roleInput = document.getElementById(`worker-role-input-${workerId}`);
+            if (!roleInput) return;
+            const newRole = roleInput.value.trim() || 'Worker';
+            try {
+                await db.collection("workers").doc(workerId).update({ role: newRole });
+                roleInput.dataset.originalRole = newRole;
+                toggleWorkerActionBtn(workerId);
+                showToast('Worker role saved!', 'success');
+            } catch (err) {
+                showToast('Failed to save worker role.', 'error');
+            }
+        }
+
+        function toggleWorkerActionBtn(workerId) {
+            const roleInput = document.getElementById(`worker-role-input-${workerId}`);
+            const actionBtn = document.getElementById(`worker-action-btn-${workerId}`);
+            if (!roleInput || !actionBtn) return;
+
+            const isEdited = roleInput.value.trim() !== (roleInput.dataset.originalRole || '').trim();
+            if (isEdited) {
+                actionBtn.innerText = 'Save';
+                actionBtn.className = 'btn';
+                actionBtn.onclick = () => saveWorkerRole(workerId);
+            } else {
+                actionBtn.innerText = 'Remove';
+                actionBtn.className = 'btn btn-danger';
+                actionBtn.onclick = () => deleteWorker(workerId);
+            }
+        }
+
+        function deleteWorker(workerId) {
+            if (!isWorkerAuthenticated) return;
+            openConfirmModal('Remove Worker', 'Are you sure you want to remove this worker\'s authorization?', async () => {
+                await db.collection("workers").doc(workerId).delete();
+                showToast('Worker removed.', 'info');
+            });
+        }
+
         db.collection("comments").onSnapshot((snapshot) => {
             comments = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
             renderCustomerStore();
@@ -2063,8 +2218,17 @@
                 return;
             }
 
-            await userRef.set({ firstName, password, createdAt: Date.now() });
-            loginUser(firstName);
+            const defaultCurrency = 'GBP';
+            const defaultColorTheme = userDisplayMode || 'light';
+
+            await userRef.set({
+                firstName,
+                password,
+                currency: defaultCurrency,
+                colorTheme: defaultColorTheme,
+                createdAt: Date.now()
+            });
+            loginUser(firstName, { currency: defaultCurrency, colorTheme: defaultColorTheme });
             closeModal();
             showToast(`Account created! Welcome, ${firstName}.`, "success");
         }
@@ -2082,20 +2246,40 @@
                 return;
             }
 
-            loginUser(firstName);
+            const userData = doc.data();
+            loginUser(firstName, {
+                currency: userData.currency || 'GBP',
+                colorTheme: userData.colorTheme || userDisplayMode || 'light'
+            });
             closeModal();
             showToast(`Welcome back, ${firstName}!`, "success");
         }
 
-        function loginUser(firstName) {
+        function loginUser(firstName, prefs = {}) {
             const isWorker = workers.some(w => w.name.toLowerCase() === firstName.toLowerCase());
-            currentUser = { firstName, isWorker };
+            if (prefs.currency) {
+                activeUserCurrency = prefs.currency;
+            }
+            if (prefs.colorTheme) {
+                userDisplayMode = prefs.colorTheme;
+                applyStyles();
+            }
+            currentUser = {
+                firstName,
+                isWorker,
+                currency: activeUserCurrency,
+                colorTheme: userDisplayMode
+            };
             
             if (isWorker) {
                 isWorkerAuthenticated = true;
             }
 
-            saveSession(firstName, isWorker);
+            saveSession(firstName, isWorker, {
+                currency: activeUserCurrency,
+                colorTheme: userDisplayMode
+            });
+            subscribeToUserPreferences(firstName);
             updateUserInterface();
             renderCustomerStore();
             if (document.getElementById('orders-view').classList.contains('active')) {
@@ -2228,9 +2412,9 @@
                 const effectivePrice = getEffectivePrice(basePrice, p.id);
                 const commentCount = comments.filter(c => c.productId === p.id).length;
 
-                let priceHtml = `£${effectivePrice.toFixed(2)}`;
+                let priceHtml = formatCurrency(effectivePrice);
                 if (effectivePrice < basePrice) {
-                    priceHtml = `<span style="text-decoration: line-through; opacity: 0.6; font-size: 0.9em; margin-right: 4px;">£${basePrice.toFixed(2)}</span> £${effectivePrice.toFixed(2)}`;
+                    priceHtml = `<span style="text-decoration: line-through; opacity: 0.6; font-size: 0.9em; margin-right: 4px;">${formatCurrency(basePrice)}</span> ${formatCurrency(effectivePrice)}`;
                 }
 
                 const filamentTags = filamentList.map(f => `<span class="tag-pill">🧵 ${escapeHtml(f)}</span>`).join('');
@@ -2284,7 +2468,7 @@
                     const vName = typeof v === 'object' && v !== null ? v.name : v;
                     const rawP = (typeof v === 'object' && v !== null && v.price !== null && v.price !== undefined) ? Number(v.price) : Number(product.price);
                     const effP = getEffectivePrice(rawP, product.id);
-                    const priceLabel = ` (£${effP.toFixed(2)})`;
+                    const priceLabel = ` (${formatCurrency(effP)})`;
                     return `<option value="${idx}">${escapeHtml(vName)}${priceLabel}</option>`;
                 }).join('');
 
@@ -2299,9 +2483,9 @@
             }
 
             const initialEffectivePrice = getEffectivePrice(initialRawPrice, product.id);
-            let priceDisplayHtml = `£${initialEffectivePrice.toFixed(2)}`;
+            let priceDisplayHtml = formatCurrency(initialEffectivePrice);
             if (initialEffectivePrice < initialRawPrice) {
-                priceDisplayHtml = `<span style="text-decoration: line-through; opacity: 0.6; font-size: 0.9em; margin-right: 4px;">£${initialRawPrice.toFixed(2)}</span> £${initialEffectivePrice.toFixed(2)}`;
+                priceDisplayHtml = `<span style="text-decoration: line-through; opacity: 0.6; font-size: 0.9em; margin-right: 4px;">${formatCurrency(initialRawPrice)}</span> ${formatCurrency(initialEffectivePrice)}`;
             }
 
             let filamentsHtml = '';
@@ -2655,9 +2839,9 @@
 
             const currentEffectivePrice = getEffectivePrice(currentRawPrice, product.id);
             if (currentEffectivePrice < currentRawPrice) {
-                priceDisplay.innerHTML = `<span style="text-decoration: line-through; opacity: 0.6; font-size: 0.9em; margin-right: 4px;">£${currentRawPrice.toFixed(2)}</span> £${currentEffectivePrice.toFixed(2)}`;
+                priceDisplay.innerHTML = `<span style="text-decoration: line-through; opacity: 0.6; font-size: 0.9em; margin-right: 4px;">${formatCurrency(currentRawPrice)}</span> ${formatCurrency(currentEffectivePrice)}`;
             } else {
-                priceDisplay.innerText = `£${currentEffectivePrice.toFixed(2)}`;
+                priceDisplay.innerText = formatCurrency(currentEffectivePrice);
             }
         }
 
@@ -2728,7 +2912,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
                         <div>
                             <strong>${escapeHtml(item.name)}</strong> (${escapeHtml(item.variant)})<br>
-                            <span style="font-size:0.8rem; opacity:0.8;">🧵 ${escapeHtml(item.filament || 'PLA Standard')} | Qty: ${item.quantity} - £${item.price.toFixed(2)}</span>
+                            <span style="font-size:0.8rem; opacity:0.8;">🧵 ${escapeHtml(item.filament || 'PLA Standard')} | Qty: ${item.quantity} - ${formatCurrency(item.price)}</span>
                         </div>
                         <button class="btn btn-danger" style="width: auto; padding: 0.25rem 0.55rem; font-size: 0.8rem;" onclick="removeFromBasket(${index})">Remove</button>
                     </div>
@@ -2744,7 +2928,7 @@
                 <h2 style="margin-top:0;">Your Basket</h2>
                 ${workerDiscountNotice}
                 <div>${itemsHtml}</div>
-                <div style="font-weight: bold; font-size: 1.15rem; margin: 1rem 0;">Total: £${total.toFixed(2)}</div>
+                <div style="font-weight: bold; font-size: 1.15rem; margin: 1rem 0;">Total: ${formatCurrency(total)}</div>
                 
                 <div style="margin-bottom: 0.75rem;">
                     <label style="display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.3rem;">Your Name for Order:</label>
@@ -3003,9 +3187,9 @@
                         row.innerHTML = `
                             <td><strong>${escapeHtml(w.name)}</strong></td>
                             <td>
-                                <input type="text" value="${escapeHtml(currentRole)}" onchange="updateWorkerRole('${w.id}', this.value)" style="margin-bottom: 0; padding: 0.3rem 0.5rem; font-size: 0.85rem;">
+                                <input type="text" id="worker-role-input-${w.id}" value="${escapeHtml(currentRole)}" data-original-role="${escapeHtml(currentRole)}" oninput="toggleWorkerActionBtn('${w.id}')" style="margin-bottom: 0; padding: 0.3rem 0.5rem; font-size: 0.85rem;">
                             </td>
-                            <td><button class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.85rem;" onclick="deleteWorker('${w.id}')">Remove</button></td>
+                            <td><button type="button" id="worker-action-btn-${w.id}" class="btn btn-danger" style="width: auto; padding: 0.3rem 0.65rem; font-size: 0.85rem;" onclick="deleteWorker('${w.id}')">Remove</button></td>
                         `;
                         workersTbody.appendChild(row);
                     });
@@ -3132,7 +3316,7 @@
                 </div>
                 <div class="stat-box">
                     <span class="stat-label">${isWorker ? 'Total Value' : 'Total Spent'}</span>
-                    <span class="stat-value">£${totalRevenue.toFixed(2)}</span>
+                    <span class="stat-value">${formatCurrency(totalRevenue)}</span>
                 </div>
             `;
 
@@ -3180,10 +3364,10 @@
                 const unitPrice = o.unitPrice ? Number(o.unitPrice) : (totalPrice / qty);
                 const origUnit = o.originalUnitPrice ? Number(o.originalUnitPrice) : null;
 
-                let pricingDetailHtml = `£${totalPrice.toFixed(2)} <span style="font-size:0.8rem; opacity:0.75;">(£${unitPrice.toFixed(2)} each)</span>`;
+                let pricingDetailHtml = `${formatCurrency(totalPrice)} <span style="font-size:0.8rem; opacity:0.75;">(${formatCurrency(unitPrice)} each)</span>`;
                 if (origUnit && origUnit > unitPrice + 0.009) {
                     const savedTotal = (origUnit * qty) - totalPrice;
-                    pricingDetailHtml += `<br><span style="font-size:0.78rem; color:#276749; font-weight:700;">Saved £${savedTotal.toFixed(2)} (Orig: £${(origUnit * qty).toFixed(2)})</span>`;
+                    pricingDetailHtml += `<br><span style="font-size:0.78rem; color:#276749; font-weight:700;">Saved ${formatCurrency(savedTotal)} (Orig: ${formatCurrency(origUnit * qty)})</span>`;
                 }
 
                 const notesHtml = o.notes
